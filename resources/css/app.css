@@ -2,8 +2,52 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-linen: #F5F1EA;
+    --color-linen-light: #FAF8F5;
+    --color-linen-dark: #ECE5D8;
+    
+    --color-khaki: #D7C9B8;
+    --color-khaki-light: #E9E1D7;
+    --color-khaki-dark: #C4B29E;
+    
+    --color-camel: #B2967D;
+    --color-camel-light: #C4AE99;
+    --color-camel-dark: #9B7F66;
+    
+    --color-cocoa: #7D5A44;
+    --color-cocoa-light: #926C54;
+    --color-cocoa-dark: #664834;
+    
+    --color-espresso: #4A342A;
+    --color-espresso-light: #5F4437;
+    --color-espresso-dark: #33231B;
+
+    --font-sans: 'Plus Jakarta Sans', 'Inter', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Custom Utilities for CargoTrace Warm Minimalist Architecture */
+body {
+    background-color: var(--color-linen);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+}
+
+.ct-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-khaki);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px 0 rgba(74, 52, 42, 0.05);
+}
+
+.ct-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
 }
