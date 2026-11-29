@@ -34,7 +34,11 @@ Route::middleware('auth')->group(function () {
 
     // Shipments & Tracking (Accessible to all roles, tenant-isolated for Customer)
     Route::get('/shipments', [ShipmentController::class, 'index'])->name('shipments.index');
+    Route::get('/shipments/create', [ShipmentController::class, 'create'])->name('shipments.create')->middleware('role:admin,operator');
+    Route::post('/shipments', [ShipmentController::class, 'store'])->name('shipments.store')->middleware('role:admin,operator');
     Route::get('/shipments/{shipment}', [ShipmentController::class, 'show'])->name('shipments.show');
+    Route::post('/shipments/{shipment}/transition', [ShipmentController::class, 'transition'])->name('shipments.transition')->middleware('role:admin,operator');
+    
     Route::get('/tracking', [TrackingController::class, 'index'])->name('tracking.index');
 
     // Exceptions
@@ -46,8 +50,14 @@ Route::middleware('auth')->group(function () {
 
     // Logistics Ops (Admin & Operator only)
     Route::middleware('role:admin,operator')->group(function () {
+        Route::post('/exceptions', [ExceptionController::class, 'store'])->name('exceptions.store');
+        Route::patch('/exceptions/{exception}/resolve', [ExceptionController::class, 'resolve'])->name('exceptions.resolve');
+
         Route::get('/carriers', [CarrierController::class, 'index'])->name('carriers.index');
+        Route::post('/carriers', [CarrierController::class, 'store'])->name('carriers.store');
+
         Route::get('/locations', [LocationController::class, 'index'])->name('locations.index');
+        Route::post('/locations', [LocationController::class, 'store'])->name('locations.store');
     });
 
     // Governance & Administration (Admin only)
