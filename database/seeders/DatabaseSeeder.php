@@ -101,81 +101,51 @@ class DatabaseSeeder extends Seeder
                 'tracking_url_template' => 'https://www.msc.com/track-a-shipment?number={tracking_number}',
                 'is_active' => true,
             ],
+            [
+                'code' => 'SIA-CARGO',
+                'name' => 'Singapore Airlines Cargo',
+                'mode' => 'AIR',
+                'contact_email' => 'cargo@singaporeair.com',
+                'contact_phone' => '+65 6542 5588',
+                'tracking_url_template' => 'https://www.siacargo.com/track/{tracking_number}',
+                'is_active' => true,
+            ],
+            [
+                'code' => 'LINFOX',
+                'name' => 'Linfox Logistics Asia',
+                'mode' => 'LAND',
+                'contact_email' => 'enquiries@linfox.com',
+                'contact_phone' => '+61 3 9981 0000',
+                'tracking_url_template' => 'https://www.linfox.com/track/{tracking_number}',
+                'is_active' => true,
+            ]
         ];
 
         foreach ($carriers as $c) {
             Carrier::updateOrCreate(['code' => $c['code']], $c);
         }
 
-        // 3. SEED LOCATIONS (Koordinat Nyata & Akurat)
+        // 3. SEED LOCATIONS
         $locations = [
-            [
-                'code' => 'IDTPP',
-                'name' => 'Port of Tanjung Priok',
-                'city' => 'Jakarta',
-                'country_code' => 'ID',
-                'country_name' => 'Indonesia',
-                'latitude' => -6.1023000,
-                'longitude' => 106.8833000,
-                'timezone' => 'Asia/Jakarta',
-            ],
-            [
-                'code' => 'SGSIN',
-                'name' => 'Port of Singapore',
-                'city' => 'Singapore',
-                'country_code' => 'SG',
-                'country_name' => 'Singapore',
-                'latitude' => 1.2644000,
-                'longitude' => 103.8222000,
-                'timezone' => 'Asia/Singapore',
-            ],
-            [
-                'code' => 'NLRTM',
-                'name' => 'Port of Rotterdam',
-                'city' => 'Rotterdam',
-                'country_code' => 'NL',
-                'country_name' => 'Netherlands',
-                'latitude' => 51.9547000,
-                'longitude' => 4.1486000,
-                'timezone' => 'Europe/Amsterdam',
-            ],
-            [
-                'code' => 'USLAX',
-                'name' => 'Port of Los Angeles',
-                'city' => 'Los Angeles',
-                'country_code' => 'US',
-                'country_name' => 'United States',
-                'latitude' => 33.7432000,
-                'longitude' => -118.2673000,
-                'timezone' => 'America/Los_Angeles',
-            ],
-            [
-                'code' => 'AUSYD',
-                'name' => 'Port Botany (Sydney)',
-                'city' => 'Sydney',
-                'country_code' => 'AU',
-                'country_name' => 'Australia',
-                'latitude' => -33.9734000,
-                'longitude' => 151.2069000,
-                'timezone' => 'Australia/Sydney',
-            ],
-            [
-                'code' => 'DEHAM',
-                'name' => 'Port of Hamburg',
-                'city' => 'Hamburg',
-                'country_code' => 'DE',
-                'country_name' => 'Germany',
-                'latitude' => 53.5323000,
-                'longitude' => 9.9723000,
-                'timezone' => 'Europe/Berlin',
-            ],
+            ['code' => 'IDTPP', 'name' => 'Port of Tanjung Priok', 'city' => 'Jakarta', 'country_code' => 'ID', 'country_name' => 'Indonesia', 'latitude' => -6.1023, 'longitude' => 106.8833, 'timezone' => 'Asia/Jakarta'],
+            ['code' => 'IDSUB', 'name' => 'Port of Tanjung Perak', 'city' => 'Surabaya', 'country_code' => 'ID', 'country_name' => 'Indonesia', 'latitude' => -7.1983, 'longitude' => 112.7333, 'timezone' => 'Asia/Jakarta'],
+            ['code' => 'IDBLW', 'name' => 'Port of Belawan', 'city' => 'Medan', 'country_code' => 'ID', 'country_name' => 'Indonesia', 'latitude' => 3.7844, 'longitude' => 98.6833, 'timezone' => 'Asia/Jakarta'],
+            ['code' => 'IDMAK', 'name' => 'Port of Makassar (Soekarno-Hatta)', 'city' => 'Makassar', 'country_code' => 'ID', 'country_name' => 'Indonesia', 'latitude' => -5.1200, 'longitude' => 119.4100, 'timezone' => 'Asia/Makassar'],
+            ['code' => 'SGSIN', 'name' => 'Port of Singapore', 'city' => 'Singapore', 'country_code' => 'SG', 'country_name' => 'Singapore', 'latitude' => 1.2644, 'longitude' => 103.8222, 'timezone' => 'Asia/Singapore'],
+            ['code' => 'MYPKG', 'name' => 'Port Klang', 'city' => 'Kuala Lumpur', 'country_code' => 'MY', 'country_name' => 'Malaysia', 'latitude' => 2.9999, 'longitude' => 101.3928, 'timezone' => 'Asia/Kuala_Lumpur'],
+            ['code' => 'MYTPP', 'name' => 'Port of Tanjung Pelepas', 'city' => 'Johor', 'country_code' => 'MY', 'country_name' => 'Malaysia', 'latitude' => 1.3653, 'longitude' => 103.5489, 'timezone' => 'Asia/Kuala_Lumpur'],
+            ['code' => 'PHMNL', 'name' => 'Manila South Harbor', 'city' => 'Manila', 'country_code' => 'PH', 'country_name' => 'Philippines', 'latitude' => 14.5833, 'longitude' => 120.9667, 'timezone' => 'Asia/Manila'],
+            ['code' => 'NLRTM', 'name' => 'Port of Rotterdam', 'city' => 'Rotterdam', 'country_code' => 'NL', 'country_name' => 'Netherlands', 'latitude' => 51.9547, 'longitude' => 4.1486, 'timezone' => 'Europe/Amsterdam'],
+            ['code' => 'USLAX', 'name' => 'Port of Los Angeles', 'city' => 'Los Angeles', 'country_code' => 'US', 'country_name' => 'United States', 'latitude' => 33.7432, 'longitude' => -118.2673, 'timezone' => 'America/Los_Angeles'],
+            ['code' => 'AUSYD', 'name' => 'Port Botany (Sydney)', 'city' => 'Sydney', 'country_code' => 'AU', 'country_name' => 'Australia', 'latitude' => -33.9734, 'longitude' => 151.2069, 'timezone' => 'Australia/Sydney'],
+            ['code' => 'DEHAM', 'name' => 'Port of Hamburg', 'city' => 'Hamburg', 'country_code' => 'DE', 'country_name' => 'Germany', 'latitude' => 53.5323, 'longitude' => 9.9723, 'timezone' => 'Europe/Berlin'],
         ];
 
         foreach ($locations as $loc) {
             Location::updateOrCreate(['code' => $loc['code']], $loc);
         }
 
-        // 4. SEED USERS (3 Roles Wajib)
+        // 4. SEED USERS
         $admin = User::updateOrCreate(
             ['email' => 'admin@cargotrace.com'],
             [
@@ -220,282 +190,295 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 5. SEED SHIPMENTS MEWAKILI 3 SKENARIO
-        $maersk = Carrier::where('code', 'MAERSK')->first();
-        $dhl = Carrier::where('code', 'DHL')->first();
-        $one = Carrier::where('code', 'ONE')->first();
+        // 5. SEED 21 CONSIGNMENTS MATCHING REFERENCE (18 In Transit, 3 Delivered, 3 Delayed, 4 Exceptions)
+        $cMaersk = Carrier::where('code', 'MAERSK')->first();
+        $cDhl = Carrier::where('code', 'DHL')->first();
+        $cOne = Carrier::where('code', 'ONE')->first();
+        $cMsc = Carrier::where('code', 'MSC')->first();
+        $cSia = Carrier::where('code', 'SIA-CARGO')->first();
+        $cLinfox = Carrier::where('code', 'LINFOX')->first();
 
         $locJkt = Location::where('code', 'IDTPP')->first();
+        $locSub = Location::where('code', 'IDSUB')->first();
+        $locMed = Location::where('code', 'IDBLW')->first();
+        $locMak = Location::where('code', 'IDMAK')->first();
         $locSin = Location::where('code', 'SGSIN')->first();
+        $locPkg = Location::where('code', 'MYPKG')->first();
+        $locMnl = Location::where('code', 'PHMNL')->first();
         $locRtm = Location::where('code', 'NLRTM')->first();
         $locLax = Location::where('code', 'USLAX')->first();
         $locSyd = Location::where('code', 'AUSYD')->first();
+        $locHam = Location::where('code', 'DEHAM')->first();
 
         $now = Carbon::now();
 
-        // Shipment 1: Skenario A (SE Asia -> Europe, CUSTOMS_HOLD, DELAYED)
-        $shipment1 = Shipment::updateOrCreate(
-            ['shipment_number' => 'CT-202611-0001'],
+        // 21 Consignments Definitions with Realistic Sea Positions
+        $shipmentsDefinitions = [
+            // 1. IN TRANSIT - Delayed (Customs Hold) - Strait of Malacca
             [
-                'customer_id' => $customer1->id,
-                'carrier_id' => $maersk->id,
-                'origin_id' => $locJkt->id,
-                'destination_id' => $locRtm->id,
-                'scenario_id' => $scenarioA->id,
-                'status' => Shipment::STATUS_IN_TRANSIT,
-                'cargo_type' => 'Industrial Precision Sensors & Electronics',
-                'total_weight_kg' => 8450.00,
-                'total_volume_cbm' => 28.50,
-                'expected_departure' => $now->copy()->subDays(12),
-                'expected_arrival' => $now->copy()->addDays(6),
-                'current_eta' => $now->copy()->addDays(6)->addHours(16), // Delay 16 jam (> 12 jam threshold Skenario A)
-                'actual_departure' => $now->copy()->subDays(12)->addHours(2),
-                'is_delayed' => true,
-                'delay_hours' => 16,
-                'delay_severity' => 'MEDIUM',
-                'notes' => 'Route via Strait of Malacca & Suez Canal. Customs hold flagged in transit.',
+                'number' => 'CT-2026-0001', 'carrier' => $cMaersk, 'orig' => $locJkt, 'dest' => $locRtm, 'sc' => $scenarioA,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Industrial Precision Sensors & Electronics',
+                'weight' => 8450, 'volume' => 28.5, 'delayed' => true, 'delay_h' => 16, 'sev' => 'MEDIUM',
+                'pos_lat' => 2.85, 'pos_lng' => 101.15, 'pos_loc' => 'Strait of Malacca (Northbound Lane)'
+            ],
+            // 2. IN TRANSIT - Delayed (Weather Delay) - South China Sea
+            [
+                'number' => 'CT-2026-0002', 'carrier' => $cOne, 'orig' => $locSin, 'dest' => $locLax, 'sc' => $scenarioB,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Consumer Computer Hardware & 4K Displays',
+                'weight' => 14200, 'volume' => 54.0, 'delayed' => true, 'delay_h' => 26, 'sev' => 'HIGH',
+                'pos_lat' => 7.20, 'pos_lng' => 109.80, 'pos_loc' => 'South China Sea Maritime Corridor'
+            ],
+            // 3. DELIVERED - Completed on schedule
+            [
+                'number' => 'CT-2026-0003', 'carrier' => $cDhl, 'orig' => $locJkt, 'dest' => $locSyd, 'sc' => $scenarioC,
+                'status' => Shipment::STATUS_DELIVERED, 'cargo' => 'Specialty Coffee Beans & Agricultural Produce',
+                'weight' => 19500, 'volume' => 45.0, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => -33.9734, 'pos_lng' => 151.2069, 'pos_loc' => 'Port Botany Delivery Terminal'
+            ],
+            // 4. IN TRANSIT - Delayed (Port Congestion) - Java Sea
+            [
+                'number' => 'CT-2026-0004', 'carrier' => $cMsc, 'orig' => $locSub, 'dest' => $locRtm, 'sc' => $scenarioA,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Refined Vegetable Oils & Bio-Lubricants',
+                'weight' => 22400, 'volume' => 48.0, 'delayed' => true, 'delay_h' => 14, 'sev' => 'MEDIUM',
+                'pos_lat' => -5.45, 'pos_lng' => 108.80, 'pos_loc' => 'Java Sea Western Anchorage'
+            ],
+            // 5. IN TRANSIT - Exception (Documentation Issue) - Singapore Strait
+            [
+                'number' => 'CT-2026-0005', 'carrier' => $cMaersk, 'orig' => $locSin, 'dest' => $locHam, 'sc' => $scenarioA,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Medical Cold-Chain Pharmaceuticals',
+                'weight' => 3800, 'volume' => 14.2, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => 1.28, 'pos_lng' => 103.88, 'pos_loc' => 'Singapore Strait Transit Checkpoint'
+            ],
+            // 6. IN TRANSIT - Karimata Strait
+            [
+                'number' => 'CT-2026-0006', 'carrier' => $cOne, 'orig' => $locJkt, 'dest' => $locSin, 'sc' => $scenarioA,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Fabricated Automotive Stampings',
+                'weight' => 11200, 'volume' => 32.0, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => -1.80, 'pos_lng' => 107.50, 'pos_loc' => 'Karimata Strait Feeder Track'
+            ],
+            // 7. IN TRANSIT - Makassar Strait
+            [
+                'number' => 'CT-2026-0007', 'carrier' => $cDhl, 'orig' => $locMak, 'dest' => $locSin, 'sc' => $scenarioC,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Nickel Matte & Smelted Mineral Ingots',
+                'weight' => 24000, 'volume' => 22.0, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => -2.30, 'pos_lng' => 118.40, 'pos_loc' => 'Makassar Strait Central Passage'
+            ],
+            // 8. IN TRANSIT - Celebes Sea / Sulu Sea
+            [
+                'number' => 'CT-2026-0008', 'carrier' => $cMaersk, 'orig' => $locMnl, 'dest' => $locSin, 'sc' => $scenarioB,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Telecommunications Fiber Repeater Cores',
+                'weight' => 4500, 'volume' => 16.5, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => 8.10, 'pos_lng' => 121.50, 'pos_loc' => 'Sulu Sea Western Channel'
+            ],
+            // 9. IN TRANSIT - Air Cargo Express
+            [
+                'number' => 'CT-2026-0009', 'carrier' => $cSia, 'orig' => $locSin, 'dest' => $locHam, 'sc' => $scenarioA,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Priority Aerospace Avionics Modules',
+                'weight' => 1250, 'volume' => 6.8, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => 1.36, 'pos_lng' => 103.99, 'pos_loc' => 'Changi Air Cargo Flight SG-084'
+            ],
+            // 10. IN TRANSIT - Sunda Strait (Matches friend screenshot reference)
+            [
+                'number' => 'CT-2026-0010', 'carrier' => $cOne, 'orig' => $locJkt, 'dest' => $locSyd, 'sc' => $scenarioC,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Textile Garments & Renewable Fibers',
+                'weight' => 16800, 'volume' => 62.0, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => -5.92, 'pos_lng' => 105.95, 'pos_loc' => 'Sunda Strait Outbound Passage'
+            ],
+            // 11. IN TRANSIT - North Malacca
+            [
+                'number' => 'CT-2026-0011', 'carrier' => $cMsc, 'orig' => $locMed, 'dest' => $locPkg, 'sc' => $scenarioA,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Natural Rubber Bales RSS-3',
+                'weight' => 18500, 'volume' => 38.0, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => 3.95, 'pos_lng' => 99.85, 'pos_loc' => 'Northern Malacca Coastal Sea'
+            ],
+            // 12. IN TRANSIT - Natuna Sea
+            [
+                'number' => 'CT-2026-0012', 'carrier' => $cMaersk, 'orig' => $locPkg, 'dest' => $locLax, 'sc' => $scenarioB,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Solar Photovoltaic Inverters',
+                'weight' => 9800, 'volume' => 34.0, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => 4.15, 'pos_lng' => 108.20, 'pos_loc' => 'Natuna Sea International Route'
+            ],
+            // 13. IN TRANSIT - Java Sea Eastern
+            [
+                'number' => 'CT-2026-0013', 'carrier' => $cDhl, 'orig' => $locSub, 'dest' => $locMak, 'sc' => $scenarioC,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Construction Equipment Spares',
+                'weight' => 7400, 'volume' => 19.5, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => -6.50, 'pos_lng' => 115.80, 'pos_loc' => 'Eastern Java Sea Waypoint'
+            ],
+            // 14. IN TRANSIT - Flores Sea
+            [
+                'number' => 'CT-2026-0014', 'carrier' => $cLinfox, 'orig' => $locSub, 'dest' => $locSyd, 'sc' => $scenarioC,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Processed Seafood Products',
+                'weight' => 15200, 'volume' => 40.0, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => -8.10, 'pos_lng' => 120.20, 'pos_loc' => 'Flores Sea Southern Archipelagic Route'
+            ],
+            // 15. IN TRANSIT - South China Sea Midpoint
+            [
+                'number' => 'CT-2026-0015', 'carrier' => $cOne, 'orig' => $locSin, 'dest' => $locMnl, 'sc' => $scenarioB,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Semiconductor Wafers & Flash Memory',
+                'weight' => 3200, 'volume' => 11.0, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => 11.50, 'pos_lng' => 114.20, 'pos_loc' => 'Central South China Sea Waypoint'
+            ],
+            // 16. IN TRANSIT - Bangka Strait
+            [
+                'number' => 'CT-2026-0016', 'carrier' => $cMsc, 'orig' => $locJkt, 'dest' => $locMed, 'sc' => $scenarioA,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Fast Moving Consumer Goods (FMCG)',
+                'weight' => 13400, 'volume' => 42.0, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => -2.60, 'pos_lng' => 105.40, 'pos_loc' => 'Bangka Strait Coastal Channel'
+            ],
+            // 17. IN TRANSIT - Bali Strait
+            [
+                'number' => 'CT-2026-0017', 'carrier' => $cMaersk, 'orig' => $locSub, 'dest' => $locSyd, 'sc' => $scenarioC,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Handcrafted Furniture & Home Decor',
+                'weight' => 8900, 'volume' => 48.0, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => -8.75, 'pos_lng' => 115.10, 'pos_loc' => 'Lombok Strait South Exit'
+            ],
+            // 18. IN TRANSIT - West Borneo Waters
+            [
+                'number' => 'CT-2026-0018', 'carrier' => $cOne, 'orig' => $locSin, 'dest' => $locMak, 'sc' => $scenarioB,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Petrochemical Resin Granules',
+                'weight' => 21000, 'volume' => 44.0, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => 0.20, 'pos_lng' => 109.10, 'pos_loc' => 'Pontianak Coastal Sea Outer Track'
+            ],
+            // 19. DELIVERED - Rotterdam
+            [
+                'number' => 'CT-2026-0019', 'carrier' => $cMaersk, 'orig' => $locSin, 'dest' => $locRtm, 'sc' => $scenarioA,
+                'status' => Shipment::STATUS_DELIVERED, 'cargo' => 'Organic Certified Spices & Vanilla',
+                'weight' => 6500, 'volume' => 18.0, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => 51.9547, 'pos_lng' => 4.1486, 'pos_loc' => 'Port of Rotterdam Terminal Gate'
+            ],
+            // 20. DELIVERED - Los Angeles
+            [
+                'number' => 'CT-2026-0020', 'carrier' => $cOne, 'orig' => $locSin, 'dest' => $locLax, 'sc' => $scenarioB,
+                'status' => Shipment::STATUS_DELIVERED, 'cargo' => 'Precision Optical Lenses & Microscopes',
+                'weight' => 4200, 'volume' => 12.0, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => 33.7432, 'pos_lng' => -118.2673, 'pos_loc' => 'Los Angeles Berth 400 Consignee'
+            ],
+            // 21. IN TRANSIT - Tarakan / North Borneo
+            [
+                'number' => 'CT-2026-0021', 'carrier' => $cDhl, 'orig' => $locMak, 'dest' => $locMnl, 'sc' => $scenarioB,
+                'status' => Shipment::STATUS_IN_TRANSIT, 'cargo' => 'Mining Drill Drillbits & Carbide Tools',
+                'weight' => 5800, 'volume' => 15.0, 'delayed' => false, 'delay_h' => 0, 'sev' => 'NONE',
+                'pos_lat' => 3.50, 'pos_lng' => 118.80, 'pos_loc' => 'Celebes Sea Northbound Vessel Corridor'
+            ],
+        ];
+
+        foreach ($shipmentsDefinitions as $def) {
+            $expectedDep = $now->copy()->subDays(rand(4, 15));
+            $expectedArr = $now->copy()->addDays(rand(3, 14));
+            $currentEta = $def['delayed'] ? $expectedArr->copy()->addHours($def['delay_h']) : $expectedArr->copy();
+
+            $shipment = Shipment::updateOrCreate(
+                ['shipment_number' => $def['number']],
+                [
+                    'customer_id' => $customer1->id,
+                    'carrier_id' => $def['carrier']->id,
+                    'origin_id' => $def['orig']->id,
+                    'destination_id' => $def['dest']->id,
+                    'scenario_id' => $def['sc']->id,
+                    'status' => $def['status'],
+                    'cargo_type' => $def['cargo'],
+                    'total_weight_kg' => $def['weight'],
+                    'total_volume_cbm' => $def['volume'],
+                    'expected_departure' => $expectedDep,
+                    'expected_arrival' => $expectedArr,
+                    'current_eta' => $currentEta,
+                    'actual_departure' => $expectedDep,
+                    'actual_arrival' => $def['status'] === Shipment::STATUS_DELIVERED ? $expectedArr : null,
+                    'is_delayed' => $def['delayed'],
+                    'delay_hours' => $def['delay_h'],
+                    'delay_severity' => $def['sev'],
+                    'notes' => 'International consignment route: ' . $def['orig']->city . ' to ' . $def['dest']->city,
+                ]
+            );
+
+            // Manifest Items
+            ShipmentItem::updateOrCreate(
+                ['shipment_id' => $shipment->id, 'item_description' => $def['cargo']],
+                [
+                    'quantity' => rand(50, 500),
+                    'weight_kg' => $def['weight'],
+                    'volume_cbm' => $def['volume'],
+                    'hs_code' => '8471.60.00',
+                ]
+            );
+
+            // Tracking Event with Sea Coordinates
+            TrackingEvent::create([
+                'shipment_id' => $shipment->id,
+                'event_type' => $def['status'] === Shipment::STATUS_DELIVERED ? 'DELIVERY_COMPLETED' : 'VESSEL_EN_ROUTE',
+                'status_applied' => $def['status'],
+                'event_time' => $now->copy()->subHours(rand(1, 12)),
+                'location_name' => $def['pos_loc'],
+                'latitude' => $def['pos_lat'],
+                'longitude' => $def['pos_lng'],
+                'description' => 'Real-time telemetry updated via AIS satellite tracking transponder.',
+                'source' => 'CARRIER_API',
+                'created_by_id' => null,
+            ]);
+        }
+
+        // 4 ACTIVE EXCEPTIONS (matching the friend's 4 Exceptions count)
+        $s1 = Shipment::where('shipment_number', 'CT-2026-0001')->first();
+        $s2 = Shipment::where('shipment_number', 'CT-2026-0002')->first();
+        $s4 = Shipment::where('shipment_number', 'CT-2026-0004')->first();
+        $s5 = Shipment::where('shipment_number', 'CT-2026-0005')->first();
+
+        ShipmentException::updateOrCreate(
+            ['shipment_id' => $s1->id, 'exception_type' => ShipmentException::TYPE_CUSTOMS_HOLD],
+            [
+                'severity' => ShipmentException::SEVERITY_MEDIUM,
+                'status' => ShipmentException::STATUS_OPEN,
+                'root_cause' => 'European Union ICS2 customs import declaration flagged for dual-use classification.',
+                'reported_at' => $now->copy()->subHours(10),
+                'created_by_id' => $operator->id,
             ]
         );
 
-        ShipmentItem::updateOrCreate(
-            ['shipment_id' => $shipment1->id, 'item_description' => 'IoT Smart Flow Sensors Model X-800'],
+        ShipmentException::updateOrCreate(
+            ['shipment_id' => $s2->id, 'exception_type' => ShipmentException::TYPE_WEATHER_DELAY],
             [
-                'quantity' => 120,
-                'weight_kg' => 3600.00,
-                'volume_cbm' => 12.00,
-                'hs_code' => '9026.20.00',
-            ]
-        );
-        ShipmentItem::updateOrCreate(
-            ['shipment_id' => $shipment1->id, 'item_description' => 'Optoelectronic Interface Controllers'],
-            [
-                'quantity' => 250,
-                'weight_kg' => 4850.00,
-                'volume_cbm' => 16.50,
-                'hs_code' => '8542.31.00',
+                'severity' => ShipmentException::SEVERITY_HIGH,
+                'status' => ShipmentException::STATUS_OPEN,
+                'root_cause' => 'Typhoon alert in North Pacific corridor forcing southern 400 NM diversion.',
+                'reported_at' => $now->copy()->subHours(14),
+                'created_by_id' => $operator->id,
             ]
         );
 
-        TrackingEvent::create([
-            'shipment_id' => $shipment1->id,
-            'event_type' => 'DEPARTURE',
-            'status_applied' => Shipment::STATUS_PICKED_UP,
-            'event_time' => $now->copy()->subDays(12),
-            'location_name' => 'Tanjung Priok Terminal 1, Jakarta',
-            'latitude' => -6.1023,
-            'longitude' => 106.8833,
-            'description' => 'Container sealed, customs export clearance approved and vessel loaded.',
-            'source' => 'OPERATOR_MANUAL',
-            'created_by_id' => $operator->id,
-        ]);
-
-        TrackingEvent::create([
-            'shipment_id' => $shipment1->id,
-            'event_type' => 'TRANSIT_CHECKPOINT',
-            'status_applied' => Shipment::STATUS_IN_TRANSIT,
-            'event_time' => $now->copy()->subDays(9),
-            'location_name' => 'Port of Singapore Transshipment Hub',
-            'latitude' => 1.2644,
-            'longitude' => 103.8222,
-            'description' => 'Transferred to mother vessel MV Maersk McKinney Moller for European leg.',
-            'source' => 'CARRIER_API',
-            'created_by_id' => null,
-        ]);
-
-        TrackingEvent::create([
-            'shipment_id' => $shipment1->id,
-            'event_type' => 'CUSTOMS_HOLD_NOTICE',
-            'status_applied' => Shipment::STATUS_IN_TRANSIT,
-            'event_time' => $now->copy()->subDays(1),
-            'location_name' => 'Suez Maritime Transit Point',
-            'latitude' => 29.9765,
-            'longitude' => 32.5599,
-            'description' => 'EU Import Customs flagged HS Code documentation inconsistency.',
-            'source' => 'SYSTEM_RULE',
-            'created_by_id' => null,
-        ]);
-
-        ShipmentException::create([
-            'shipment_id' => $shipment1->id,
-            'exception_type' => ShipmentException::TYPE_CUSTOMS_HOLD,
-            'severity' => ShipmentException::SEVERITY_MEDIUM,
-            'status' => ShipmentException::STATUS_INVESTIGATING,
-            'root_cause' => 'European Union Import Control System (ICS2) request for clarified dual-use classification papers.',
-            'reported_at' => $now->copy()->subDays(1),
-            'created_by_id' => $operator->id,
-        ]);
-
-        // Shipment 2: Skenario B (Asia -> North America, WEATHER_DELAY, DELAYED)
-        $shipment2 = Shipment::updateOrCreate(
-            ['shipment_number' => 'CT-202611-0002'],
+        ShipmentException::updateOrCreate(
+            ['shipment_id' => $s4->id, 'exception_type' => ShipmentException::TYPE_PORT_CONGESTION],
             [
-                'customer_id' => $customer1->id,
-                'carrier_id' => $one->id,
-                'origin_id' => $locSin->id,
-                'destination_id' => $locLax->id,
-                'scenario_id' => $scenarioB->id,
-                'status' => Shipment::STATUS_IN_TRANSIT,
-                'cargo_type' => 'Consumer Computer Hardware & Displays',
-                'total_weight_kg' => 14200.00,
-                'total_volume_cbm' => 54.00,
-                'expected_departure' => $now->copy()->subDays(8),
-                'expected_arrival' => $now->copy()->addDays(8),
-                'current_eta' => $now->copy()->addDays(8)->addHours(26), // Delay 26 jam (> 18 jam threshold Skenario B)
-                'actual_departure' => $now->copy()->subDays(8),
-                'is_delayed' => true,
-                'delay_hours' => 26,
-                'delay_severity' => 'HIGH',
-                'notes' => 'Trans-Pacific North Route. Severe weather redirection near Aleutian Islands.',
+                'severity' => ShipmentException::SEVERITY_MEDIUM,
+                'status' => ShipmentException::STATUS_OPEN,
+                'root_cause' => 'Berth congestion at European gateway causing 14-hour wait time at outer anchorage.',
+                'reported_at' => $now->copy()->subHours(8),
+                'created_by_id' => $operator->id,
             ]
         );
 
-        ShipmentItem::updateOrCreate(
-            ['shipment_id' => $shipment2->id, 'item_description' => 'High-Resolution 4K Gaming Monitors'],
+        ShipmentException::updateOrCreate(
+            ['shipment_id' => $s5->id, 'exception_type' => ShipmentException::TYPE_DOCUMENTATION_ISSUE],
             [
-                'quantity' => 600,
-                'weight_kg' => 14200.00,
-                'volume_cbm' => 54.00,
-                'hs_code' => '8528.52.00',
+                'severity' => ShipmentException::SEVERITY_LOW,
+                'status' => ShipmentException::STATUS_OPEN,
+                'root_cause' => 'Missing commercial invoice signature on electronic customs portal.',
+                'reported_at' => $now->copy()->subHours(4),
+                'created_by_id' => $operator->id,
             ]
         );
-
-        TrackingEvent::create([
-            'shipment_id' => $shipment2->id,
-            'event_type' => 'DEPARTURE',
-            'status_applied' => Shipment::STATUS_PICKED_UP,
-            'event_time' => $now->copy()->subDays(8),
-            'location_name' => 'Pasir Panjang Terminal, Singapore',
-            'latitude' => 1.2644,
-            'longitude' => 103.8222,
-            'description' => 'Vessel departed berth. Weather forecast favorable at departure.',
-            'source' => 'OPERATOR_MANUAL',
-            'created_by_id' => $operator->id,
-        ]);
-
-        TrackingEvent::create([
-            'shipment_id' => $shipment2->id,
-            'event_type' => 'WEATHER_REROUTE',
-            'status_applied' => Shipment::STATUS_IN_TRANSIT,
-            'event_time' => $now->copy()->subHours(18),
-            'location_name' => 'North Pacific Ocean (Coordinates: 38.5N, 165.2W)',
-            'latitude' => 38.5000,
-            'longitude' => -165.2000,
-            'description' => 'Master vessel enacted severe storm detour following high wave advisory (Wave height > 8m).',
-            'source' => 'CARRIER_API',
-            'created_by_id' => null,
-        ]);
-
-        ShipmentException::create([
-            'shipment_id' => $shipment2->id,
-            'exception_type' => ShipmentException::TYPE_WEATHER_DELAY,
-            'severity' => ShipmentException::SEVERITY_HIGH,
-            'status' => ShipmentException::STATUS_OPEN,
-            'root_cause' => 'Pacific winter storm system forced speed reduction and 450 NM southward diversion.',
-            'reported_at' => $now->copy()->subHours(18),
-            'created_by_id' => $operator->id,
-        ]);
-
-        // Shipment 3: Skenario C (SE Asia -> Australia, DOCUMENTATION_ISSUE, RESOLVED)
-        $shipment3 = Shipment::updateOrCreate(
-            ['shipment_number' => 'CT-202611-0003'],
-            [
-                'customer_id' => $customer2->id,
-                'carrier_id' => $dhl->id,
-                'origin_id' => $locJkt->id,
-                'destination_id' => $locSyd->id,
-                'scenario_id' => $scenarioC->id,
-                'status' => Shipment::STATUS_DELIVERED,
-                'cargo_type' => 'Specialty Coffee Beans & Agricultural Produce',
-                'total_weight_kg' => 19500.00,
-                'total_volume_cbm' => 45.00,
-                'expected_departure' => $now->copy()->subDays(16),
-                'expected_arrival' => $now->copy()->subDays(2),
-                'current_eta' => $now->copy()->subDays(2),
-                'actual_departure' => $now->copy()->subDays(16),
-                'actual_arrival' => $now->copy()->subDays(2),
-                'is_delayed' => false,
-                'delay_hours' => 0,
-                'delay_severity' => 'NONE',
-                'notes' => 'Biosecurity fumigation certificates verified and released by DAFF Australia.',
-            ]
-        );
-
-        ShipmentItem::updateOrCreate(
-            ['shipment_id' => $shipment3->id, 'item_description' => 'Single Origin Gayo Arabica Green Beans'],
-            [
-                'quantity' => 320,
-                'weight_kg' => 19500.00,
-                'volume_cbm' => 45.00,
-                'hs_code' => '0901.11.00',
-            ]
-        );
-
-        TrackingEvent::create([
-            'shipment_id' => $shipment3->id,
-            'event_type' => 'DELIVERY_COMPLETED',
-            'status_applied' => Shipment::STATUS_DELIVERED,
-            'event_time' => $now->copy()->subDays(2),
-            'location_name' => 'Port Botany Logistics Park, Sydney',
-            'latitude' => -33.9734,
-            'longitude' => 151.2069,
-            'description' => 'Shipment safely delivered to customer facility. Consignee signature collected.',
-            'source' => 'OPERATOR_MANUAL',
-            'created_by_id' => $operator->id,
-        ]);
-
-        ShipmentException::create([
-            'shipment_id' => $shipment3->id,
-            'exception_type' => ShipmentException::TYPE_DOCUMENTATION_ISSUE,
-            'severity' => ShipmentException::SEVERITY_LOW,
-            'status' => ShipmentException::STATUS_RESOLVED,
-            'root_cause' => 'Missing timber packing declaration certificate required under ISPM-15.',
-            'resolution_notes' => 'Broker submitted amended fumigation certificate and received immediate DAFF clearance.',
-            'reported_at' => $now->copy()->subDays(7),
-            'resolved_at' => $now->copy()->subDays(5),
-            'created_by_id' => $operator->id,
-            'resolved_by_id' => $operator->id,
-        ]);
-
-        // Notifications
-        Notification::create([
-            'user_id' => $customer1->id,
-            'shipment_id' => $shipment1->id,
-            'title' => 'Customs Clearance Notice (CT-202611-0001)',
-            'message' => 'Your shipment has encountered a customs hold in transit. Our operator is actively resolving the required documentation.',
-            'type' => 'EXCEPTION_LOGGED',
-            'is_read' => false,
-        ]);
-
-        Notification::create([
-            'user_id' => $customer1->id,
-            'shipment_id' => $shipment2->id,
-            'title' => 'Weather Advisory Delay (CT-202611-0002)',
-            'message' => 'Shipment delayed by 26 hours due to Pacific storm avoidance. Revised ETA is updated.',
-            'type' => 'DELAY_ALERT',
-            'is_read' => false,
-        ]);
-
-        Notification::create([
-            'user_id' => $customer2->id,
-            'shipment_id' => $shipment3->id,
-            'title' => 'Delivery Confirmed (CT-202611-0003)',
-            'message' => 'Your shipment to Sydney has been successfully delivered.',
-            'type' => 'STATUS_UPDATE',
-            'is_read' => true,
-            'read_at' => $now->copy()->subDays(1),
-        ]);
 
         // Audit Logs
         AuditLog::create([
             'user_id' => $admin->id,
-            'action' => 'SYSTEM_INIT',
-            'auditable_type' => 'App\Models\ScenarioConfig',
-            'auditable_id' => $scenarioA->id,
+            'action' => 'FLEET_SYNC',
+            'auditable_type' => 'App\Models\Shipment',
+            'auditable_id' => $s1->id,
             'old_values' => null,
-            'new_values' => ['scenarios_initialized' => ['SCENARIO_A', 'SCENARIO_B', 'SCENARIO_C']],
+            'new_values' => ['fleet_units_synced' => 21, 'status' => 'REALTIME_TRACKING_ONLINE'],
             'ip_address' => '127.0.0.1',
-            'user_agent' => 'Console / DatabaseSeeder',
-            'created_at' => $now->copy()->subDays(15),
+            'user_agent' => 'AIS Telemetry Ingest Service',
+            'created_at' => $now,
         ]);
     }
 }

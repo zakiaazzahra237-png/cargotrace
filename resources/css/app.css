@@ -5,41 +5,34 @@
 @source '../views/**/*.blade.php';
 
 @theme {
-    --color-linen: #F5F1EA;
-    --color-linen-light: #FAF8F5;
-    --color-linen-dark: #ECE5D8;
-    
-    --color-khaki: #D7C9B8;
-    --color-khaki-light: #E9E1D7;
-    --color-khaki-dark: #C4B29E;
-    
-    --color-camel: #B2967D;
-    --color-camel-light: #C4AE99;
-    --color-camel-dark: #9B7F66;
-    
-    --color-cocoa: #7D5A44;
-    --color-cocoa-light: #926C54;
-    --color-cocoa-dark: #664834;
-    
-    --color-espresso: #4A342A;
-    --color-espresso-light: #5F4437;
-    --color-espresso-dark: #33231B;
+    --color-slate-50: #F8FAFC;
+    --color-slate-100: #F1F5F9;
+    --color-slate-200: #E2E8F0;
+    --color-slate-300: #CBD5E1;
+    --color-slate-400: #94A3B8;
+    --color-slate-500: #64748B;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1E293B;
+    --color-slate-900: #0F172A;
+    --color-slate-950: #020617;
 
-    --font-sans: 'Plus Jakarta Sans', 'Inter', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
 }
 
-/* Custom Utilities for CargoTrace Warm Minimalist Architecture */
+/* Custom Utilities for CargoTrace Enterprise Architecture */
 body {
-    background-color: var(--color-linen);
-    color: var(--color-espresso);
+    background-color: #F8FAFC;
+    color: #0F172A;
     font-family: var(--font-sans);
 }
 
 .ct-card {
     background-color: #FFFFFF;
-    border: 1px solid var(--color-khaki);
-    border-radius: 0.75rem;
-    box-shadow: 0 1px 3px 0 rgba(74, 52, 42, 0.05);
+    border: 1px solid #E2E8F0;
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
 }
 
 .ct-badge {

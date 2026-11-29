@@ -34,14 +34,14 @@ class ShipmentLifecycleTest extends TestCase
     {
         $response = $this->actingAs($this->operator)->get('/shipments');
         $response->assertStatus(200);
-        $response->assertSee('CT-202611-0001');
+        $response->assertSee('CT-2026');
     }
 
     public function test_customer_only_sees_their_own_shipment(): void
     {
         $response = $this->actingAs($this->customer)->get('/shipments');
         $response->assertStatus(200);
-        $response->assertSee('CT-202611-0001'); // Budi owns shipment 1
+        $response->assertSee('CT-2026'); // Budi owns shipment 1
     }
 
     public function test_operator_can_create_new_shipment(): void

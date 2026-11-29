@@ -85,7 +85,7 @@
                 <select name="mode" required class="w-full px-3 py-2 rounded-xl text-xs bg-[#FAF8F5] border border-[#D7C9B8] text-[#4A342A] focus:outline-none focus:ring-1 focus:ring-[#B2967D]">
                     <option value="OCEAN">OCEAN</option>
                     <option value="AIR">AIR</option>
-                    <option value="TRUCK">TRUCK</option>
+                    <option value="LAND">LAND</option>
                     <option value="MULTIMODAL">MULTIMODAL</option>
                 </select>
             </div>

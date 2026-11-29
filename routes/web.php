@@ -39,7 +39,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/shipments/{shipment}', [ShipmentController::class, 'show'])->name('shipments.show');
     Route::post('/shipments/{shipment}/transition', [ShipmentController::class, 'transition'])->name('shipments.transition')->middleware('role:admin,operator');
     
-    Route::get('/tracking', [TrackingController::class, 'index'])->name('tracking.index');
+    // Global Map (Geospatial Fleet Tracking)
+    Route::get('/global-map', [TrackingController::class, 'globalMap'])->name('global-map');
+    Route::get('/tracking', [TrackingController::class, 'globalMap'])->name('tracking.index');
+
+    // Reports & Analytics
+    Route::get('/reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
 
     // Exceptions
     Route::get('/exceptions', [ExceptionController::class, 'index'])->name('exceptions.index');
@@ -58,11 +63,15 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/locations', [LocationController::class, 'index'])->name('locations.index');
         Route::post('/locations', [LocationController::class, 'store'])->name('locations.store');
+
+        Route::get('/warehouses', [\App\Http\Controllers\WarehouseController::class, 'index'])->name('warehouses.index');
     });
 
     // Governance & Administration (Admin only)
     Route::middleware('role:admin')->group(function () {
         Route::get('/scenarios', [ScenarioController::class, 'index'])->name('scenarios.index');
         Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
+        Route::get('/users', [\App\Http\Controllers\UserController::class, 'index'])->name('users.index');
+        Route::post('/users', [\App\Http\Controllers\UserController::class, 'store'])->name('users.store');
     });
 });
