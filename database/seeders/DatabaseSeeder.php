@@ -20,17 +20,17 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. SEED SCENARIO CONFIGURATIONS (Skenario A, B, C Wajib Simultan)
+        // 1. SEED TRADE CORRIDORS (SEA-EUR, ASIA-NAM, SEA-AUS)
         $scenarioA = ScenarioConfig::updateOrCreate(
             ['scenario_key' => 'SCENARIO_A'],
             [
-                'name' => 'Scenario A: Southeast Asia to Europe',
+                'name' => 'Southeast Asia to Europe Corridor',
                 'route_code' => 'SEA-EUR',
-                'route_description' => 'Maritime corridor connecting Southeast Asian hubs to North-Western European ports.',
+                'route_description' => 'Maritime corridor connecting Southeast Asian hubs to North-Western European ports via Suez Canal.',
                 'delay_threshold_hours' => 12,
                 'primary_exception' => ShipmentException::TYPE_CUSTOMS_HOLD,
                 'target_kpi' => 'On-Time Delivery Rate',
-                'description' => 'Strict 12-hour threshold. Focus on European customs clearance and maritime choke-points.',
+                'description' => 'Standard 12-hour threshold. Focus on European customs clearance and maritime choke-points.',
                 'is_active' => true,
             ]
         );
@@ -38,13 +38,13 @@ class DatabaseSeeder extends Seeder
         $scenarioB = ScenarioConfig::updateOrCreate(
             ['scenario_key' => 'SCENARIO_B'],
             [
-                'name' => 'Scenario B: Asia to North America',
+                'name' => 'Asia to North America Trans-Pacific',
                 'route_code' => 'ASIA-NAM',
                 'route_description' => 'Trans-Pacific shipping corridor connecting Asian industrial centers to West Coast US ports.',
                 'delay_threshold_hours' => 18,
                 'primary_exception' => ShipmentException::TYPE_WEATHER_DELAY,
                 'target_kpi' => 'Average Delay Duration',
-                'description' => '18-hour threshold. High vulnerability to seasonal Pacific storm tracks and marine weather fronts.',
+                'description' => '18-hour threshold. Monitoring Pacific weather fronts and seasonal navigation safety.',
                 'is_active' => true,
             ]
         );
@@ -52,13 +52,13 @@ class DatabaseSeeder extends Seeder
         $scenarioC = ScenarioConfig::updateOrCreate(
             ['scenario_key' => 'SCENARIO_C'],
             [
-                'name' => 'Scenario C: Southeast Asia to Australia',
+                'name' => 'Southeast Asia to Australia Corridor',
                 'route_code' => 'SEA-AUS',
                 'route_description' => 'Southern maritime route serving Australasia biosecurity & customs regimes.',
                 'delay_threshold_hours' => 24,
                 'primary_exception' => ShipmentException::TYPE_DOCUMENTATION_ISSUE,
                 'target_kpi' => 'Exception Resolution Time',
-                'description' => '24-hour threshold. Sensitive to quarantine declarations and import permit compliance.',
+                'description' => '24-hour threshold. Dedicated to quarantine declarations and import compliance.',
                 'is_active' => true,
             ]
         );

@@ -103,6 +103,6 @@ class AuthenticationTest extends TestCase
 
         $response = $this->actingAs($admin)->get('/dashboard');
         $response->assertStatus(200);
-        $response->assertSee('Three Mandatory Shipping Scenarios');
+        $response->assertSee('Active Maritime Shipping Corridors');
     }
 }

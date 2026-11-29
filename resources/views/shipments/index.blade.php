@@ -45,14 +45,14 @@
                 </select>
             </div>
 
-            <!-- Scenario Filter -->
+            <!-- Corridor Filter -->
             <div>
-                <label class="block text-[11px] font-bold text-[#7D5A44] uppercase tracking-wider mb-1">Shipping Corridor</label>
-                <select name="scenario_id" class="w-full px-3 py-2 rounded-xl text-xs bg-[#FAF8F5] border border-[#D7C9B8] text-[#4A342A] focus:outline-none focus:ring-1 focus:ring-[#B2967D]">
-                    <option value="">All 3 Scenarios</option>
+                <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Trade Lane / Corridor</label>
+                <select name="scenario_id" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500">
+                    <option value="">All Trade Lanes</option>
                     @foreach($scenarios as $sc)
                         <option value="{{ $sc->id }}" {{ request('scenario_id') == $sc->id ? 'selected' : '' }}>
-                            {{ $sc->scenario_key }} ({{ $sc->route_code }})
+                            {{ $sc->name }} ({{ $sc->route_code }})
                         </option>
                     @endforeach
                 </select>
@@ -91,13 +91,13 @@
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
                     <tr class="border-b border-[#D7C9B8] bg-[#FAF8F5] text-[#7D5A44] uppercase tracking-wider text-[10px]">
-                        <th class="py-3 px-4 font-bold">Shipment No.</th>
-                        <th class="py-3 px-4 font-bold">Scenario / Route</th>
+                        <th class="py-3 px-4 font-bold">Consignment No.</th>
+                        <th class="py-3 px-4 font-bold">Trade Corridor</th>
                         <th class="py-3 px-4 font-bold">Origin &rarr; Destination</th>
                         <th class="py-3 px-4 font-bold">Carrier & Cargo</th>
                         <th class="py-3 px-4 font-bold">Current ETA</th>
                         <th class="py-3 px-4 font-bold">Status</th>
-                        <th class="py-3 px-4 font-bold">Delay Severity</th>
+                        <th class="py-3 px-4 font-bold">Delay SLA</th>
                         <th class="py-3 px-4 font-bold text-right">Action</th>
                     </tr>
                 </thead>

@@ -63,14 +63,14 @@
                     </select>
                 </div>
 
-                <!-- Scenario -->
+                <!-- Trade Lane -->
                 <div>
-                    <label class="block text-xs font-bold text-[#7D5A44] uppercase tracking-wider mb-1">Mandatory Scenario *</label>
-                    <select name="scenario_id" required class="w-full px-3 py-2 rounded-xl text-xs bg-[#FAF8F5] border border-[#D7C9B8] text-[#4A342A] focus:outline-none focus:ring-1 focus:ring-[#B2967D]">
-                        <option value="">Select Scenario Policy</option>
+                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Trade Corridor / Route *</label>
+                    <select name="scenario_id" required class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500">
+                        <option value="">Select Trade Lane</option>
                         @foreach($scenarios as $sc)
                             <option value="{{ $sc->id }}" {{ old('scenario_id') == $sc->id ? 'selected' : '' }}>
-                                {{ $sc->scenario_key }}: {{ $sc->route_code }} (Max {{ $sc->delay_threshold_hours }}h)
+                                {{ $sc->name }} ({{ $sc->route_code }} - Max SLA {{ $sc->delay_threshold_hours }}h)
                             </option>
                         @endforeach
                     </select>
