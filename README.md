@@ -49,7 +49,7 @@ Open `http://127.0.0.1:8000`. Demo accounts created by the seeder:
 | Operator | `operator@cargotrace.com` | `password123` |
 | Customer | `budi@globalindotech.com` | `password123` |
 
-The public academic demo also uses these seeded accounts. The login page provides role buttons that fill the selected email and password; you still submit the form with **Masuk ke Sistem**. These shared credentials and all seeded shipment records are for demonstration only. Do not enter personal or real business data, reuse these passwords, or use this setup for real cargo operations.
+The public academic demo also uses these seeded accounts. Enter the email for the role you want to try and the shared demo password manually. These shared credentials and all seeded shipment records are for demonstration only. Do not enter personal or real business data, reuse these passwords, or use this setup for real cargo operations.
 
 ## Roles
 
@@ -111,7 +111,7 @@ The application is deployed on Railway and opens at the sign-in page:
 - **Customer:** `budi@globalindotech.com`
 - **Demo password:** `password123` for each account
 
-Choose a role on the sign-in page to fill the form, then select **Masuk ke Sistem**. After signing in, the application opens the dashboard and the menus allowed for that role. The demo uses synthetic academic data and shared public credentials; it is not a secure production account system.
+Enter one of the demo email addresses and the shared password, then select **Masuk ke Sistem**. After signing in, the application opens the dashboard and the menus allowed for that role. The demo uses synthetic academic data and shared public credentials; it is not a secure production account system.
 
 ## Deployment (Railway)
 
