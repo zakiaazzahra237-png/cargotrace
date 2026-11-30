@@ -16,12 +16,8 @@ class AuthController extends Controller
     /**
      * Display the login view.
      */
-    public function showLoginForm(): View|RedirectResponse
+    public function showLoginForm(): View
     {
-        if (Auth::check()) {
-            return redirect()->route('dashboard');
-        }
-
         return view('auth.login');
     }
 
