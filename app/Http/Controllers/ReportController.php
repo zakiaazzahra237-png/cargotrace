@@ -30,17 +30,25 @@ class ReportController extends Controller
         $onTimeRate = $totalConsignments > 0 ? round(($onTimeCount / $totalConsignments) * 100, 1) : 100;
 
         // Carrier Performance
-        $carriers = Carrier::withCount(['shipments', 'shipments as delayed_count' => function ($q) {
+        $customerShipmentScope = fn ($query) => $query->when($user->isCustomer(), fn ($shipments) => $shipments->where('customer_id', $user->id));
+        $carriers = Carrier::withCount(['shipments' => $customerShipmentScope, 'shipments as delayed_count' => function ($q) use ($user) {
+            if ($user->isCustomer()) {
+                $q->where('customer_id', $user->id);
+            }
             $q->where('is_delayed', true);
         }])->get();
 
         // Scenario Adherence
-        $scenarios = ScenarioConfig::withCount(['shipments', 'shipments as delayed_count' => function ($q) {
+        $scenarios = ScenarioConfig::withCount(['shipments' => $customerShipmentScope, 'shipments as delayed_count' => function ($q) use ($user) {
+            if ($user->isCustomer()) {
+                $q->where('customer_id', $user->id);
+            }
             $q->where('is_delayed', true);
         }])->get();
 
         // Exception breakdown
         $exceptionsByType = ShipmentException::selectRaw('exception_type, count(*) as count')
+            ->when($user->isCustomer(), fn ($query) => $query->whereHas('shipment', fn ($shipments) => $shipments->where('customer_id', $user->id)))
             ->groupBy('exception_type')
             ->pluck('count', 'exception_type');
 

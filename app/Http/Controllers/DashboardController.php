@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Carrier;
-use App\Models\Location;
 use App\Models\ScenarioConfig;
 use App\Models\Shipment;
 use App\Models\ShipmentException;
@@ -34,26 +32,58 @@ class DashboardController extends Controller
         $delayedCount = (clone $shipmentsQuery)->where('is_delayed', true)->count();
 
         // Exceptions query
-        $exceptionsQuery = ShipmentException::query()->with('shipment');
+        $exceptionsQuery = ShipmentException::query();
         if ($user->isCustomer()) {
             $exceptionsQuery->whereHas('shipment', function ($q) use ($user) {
                 $q->where('customer_id', $user->id);
             });
         }
         $openExceptionsCount = (clone $exceptionsQuery)->where('status', '!=', ShipmentException::STATUS_RESOLVED)->count();
+        $onTimeRate = $totalShipments > 0
+            ? round((($totalShipments - $delayedCount) / $totalShipments) * 100, 1)
+            : 0;
+
+        $exceptionDistribution = (clone $exceptionsQuery)
+            ->where('status', '!=', ShipmentException::STATUS_RESOLVED)
+            ->selectRaw('exception_type, COUNT(*) as exception_count')
+            ->groupBy('exception_type')
+            ->pluck('exception_count', 'exception_type');
+
+        $shipmentVolumeByCarrier = (clone $shipmentsQuery)
+            ->select('carrier_id')
+            ->selectRaw('COUNT(*) as shipment_count')
+            ->groupBy('carrier_id')
+            ->with('carrier:id,name')
+            ->get()
+            ->map(fn (Shipment $shipment): array => [
+                'carrier' => $shipment->carrier?->name ?? 'Unknown carrier',
+                'shipments' => (int) $shipment->shipment_count,
+            ]);
 
         // Recent shipments for table
         $recentShipments = (clone $shipmentsQuery)->latest()->take(6)->get();
 
         // Scenario performance analysis (Required by UAS brief)
-        $scenarios = ScenarioConfig::withCount([
-            'shipments',
-            'shipments as delayed_shipments_count' => function ($q) {
-                $q->where('is_delayed', true);
+        $scenarios = ScenarioConfig::query()->where('is_active', true)->withCount([
+            'shipments' => function ($query) use ($user) {
+                if ($user->isCustomer()) {
+                    $query->where('customer_id', $user->id);
+                }
             },
-            'shipments as delivered_shipments_count' => function ($q) {
-                $q->where('status', Shipment::STATUS_DELIVERED);
-            }
+            'shipments as delayed_shipments_count' => function ($query) use ($user) {
+                if ($user->isCustomer()) {
+                    $query->where('customer_id', $user->id);
+                }
+
+                $query->where('is_delayed', true);
+            },
+            'shipments as delivered_shipments_count' => function ($query) use ($user) {
+                if ($user->isCustomer()) {
+                    $query->where('customer_id', $user->id);
+                }
+
+                $query->where('status', Shipment::STATUS_DELIVERED);
+            },
         ])->get();
 
         // Status distribution for Chart.js
@@ -71,6 +101,9 @@ class DashboardController extends Controller
             'deliveredCount',
             'delayedCount',
             'openExceptionsCount',
+            'onTimeRate',
+            'exceptionDistribution',
+            'shipmentVolumeByCarrier',
             'recentShipments',
             'scenarios',
             'statusDistribution'

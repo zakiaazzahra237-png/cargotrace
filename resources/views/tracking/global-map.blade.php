@@ -114,6 +114,7 @@
             <input type="text" id="mapSearchInput"
                 placeholder="Cari pemindahan (cth: CT-2026-0010, armada/kapal/pesawat/truk, rute asal & tujuan, atau lokasi)..."
                 class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
+            <p class="mt-1 pl-1 text-[10px] text-slate-400">Tekan Enter untuk mencari lokasi via OpenStreetMap Nominatim.</p>
         </div>
 
         <!-- Filter Fleet Pills -->
@@ -417,21 +418,25 @@ document.addEventListener('DOMContentLoaded', function () {
     const map = L.map('satelliteMap', {
         center: [2.5, 109.0],
         zoom: 5,
+        dragging: true,
         zoomControl: true,
-        attributionControl: false
+        scrollWheelZoom: false,
+        touchZoom: false,
+        attributionControl: true
     });
 
     // 2. High-Tech Tile Layers
     const baseTileLayers = {
         satellite: L.layerGroup([
-            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18 }),
-            L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18 })
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Tiles &copy; Esri' }),
+            L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Labels &copy; Esri' })
         ]),
         dark: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
             maxZoom: 19,
-            subdomains: 'abcd'
+            subdomains: 'abcd',
+            attribution: '&copy; <a href="https://carto.com/attributions">CARTO</a>'
         }),
-        streets: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 })
+        streets: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' })
     };
 
     let currentBaseLayer = 'satellite';
@@ -714,6 +719,24 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('mapSearchInput').addEventListener('input', function(e) {
         currentSearchTerm = e.target.value.trim();
         applyFilters();
+    });
+
+    let geocodedLocationMarker = null;
+    document.getElementById('mapSearchInput').addEventListener('keydown', async function(e) {
+        if (e.key !== 'Enter' || this.value.trim().length < 3) return;
+        e.preventDefault();
+        try {
+            const response = await fetch(`/map/geocode?q=${encodeURIComponent(this.value.trim())}`, { headers: { Accept: 'application/json' } });
+            const result = await response.json();
+            if (!response.ok || !result.data?.length) return;
+            const place = result.data[0];
+            const point = [place.latitude, place.longitude];
+            map.setView(point, 11);
+            if (geocodedLocationMarker) map.removeLayer(geocodedLocationMarker);
+            geocodedLocationMarker = L.marker(point).addTo(map).bindPopup(`${place.name}<br><small>${result.attribution}</small>`).openPopup();
+        } catch (error) {
+            console.error('Location lookup failed', error);
+        }
     });
 
     // Open Slide-Over Drawer

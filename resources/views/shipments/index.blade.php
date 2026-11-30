@@ -68,6 +68,51 @@
                 </select>
             </div>
 
+            <div>
+                <label class="block text-[11px] font-bold text-[#7D5A44] uppercase tracking-wider mb-1">Carrier</label>
+                <select name="carrier_id" class="w-full px-3 py-2 rounded-xl text-xs bg-[#FAF8F5] border border-[#D7C9B8] text-[#4A342A]">
+                    <option value="">All Carriers</option>
+                    @foreach($carriers as $carrier)<option value="{{ $carrier->id }}" @selected(request('carrier_id') == $carrier->id)>{{ $carrier->name }}</option>@endforeach
+                </select>
+            </div>
+
+            @foreach(['origin_id' => 'Origin', 'destination_id' => 'Destination'] as $field => $label)
+                <div>
+                    <label class="block text-[11px] font-bold text-[#7D5A44] uppercase tracking-wider mb-1">{{ $label }}</label>
+                    <select name="{{ $field }}" class="w-full px-3 py-2 rounded-xl text-xs bg-[#FAF8F5] border border-[#D7C9B8] text-[#4A342A]">
+                        <option value="">All Locations</option>
+                        @foreach($locations as $location)<option value="{{ $location->id }}" @selected(request($field) == $location->id)>{{ $location->city }}, {{ $location->country_code }}</option>@endforeach
+                    </select>
+                </div>
+            @endforeach
+
+            <div>
+                <label class="block text-[11px] font-bold text-[#7D5A44] uppercase tracking-wider mb-1">Tanggal Mulai</label>
+                <input type="date" name="from" value="{{ request('from') }}" class="w-full px-3 py-2 rounded-xl text-xs bg-[#FAF8F5] border border-[#D7C9B8] text-[#4A342A]">
+            </div>
+
+            <div>
+                <label class="block text-[11px] font-bold text-[#7D5A44] uppercase tracking-wider mb-1">Tanggal Akhir</label>
+                <input type="date" name="to" value="{{ request('to') }}" class="w-full px-3 py-2 rounded-xl text-xs bg-[#FAF8F5] border border-[#D7C9B8] text-[#4A342A]">
+            </div>
+
+            <div>
+                <label class="block text-[11px] font-bold text-[#7D5A44] uppercase tracking-wider mb-1">Urutkan</label>
+                <select name="sort" class="w-full px-3 py-2 rounded-xl text-xs bg-[#FAF8F5] border border-[#D7C9B8] text-[#4A342A]">
+                    @foreach(['created_at' => 'Terbaru', 'shipment_number' => 'Nomor Resi', 'status' => 'Status', 'current_eta' => 'ETA', 'expected_arrival' => 'Perkiraan Tiba'] as $value => $label)
+                        <option value="{{ $value }}" @selected(request('sort', 'created_at') === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-[11px] font-bold text-[#7D5A44] uppercase tracking-wider mb-1">Arah Urutan</label>
+                <select name="direction" class="w-full px-3 py-2 rounded-xl text-xs bg-[#FAF8F5] border border-[#D7C9B8] text-[#4A342A]">
+                    <option value="desc" @selected(request('direction', 'desc') === 'desc')>Menurun</option>
+                    <option value="asc" @selected(request('direction') === 'asc')>Menaik</option>
+                </select>
+            </div>
+
             <!-- Actions -->
             <div class="flex items-end gap-2">
                 <button type="submit"

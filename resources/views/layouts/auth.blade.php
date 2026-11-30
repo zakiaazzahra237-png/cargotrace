@@ -14,30 +14,50 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-[#F5F1EA] text-[#4A342A] flex flex-col justify-between antialiased selection:bg-[#B2967D] selection:text-white">
+<body class="relative isolate flex min-h-screen flex-col justify-between overflow-x-hidden bg-[#241812] text-[#FAF8F5] antialiased selection:bg-[#B2967D] selection:text-white">
+    <div class="fixed inset-0 z-0" aria-hidden="true">
+        <img src="{{ asset('images/cargotrace-port-background.svg') }}" alt="" class="h-full w-full object-cover object-center">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#241812]/90 via-[#33231B]/75 to-[#4A342A]/85"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,transparent_0%,rgba(36,24,18,0.28)_100%)]"></div>
+    </div>
+
     <!-- Top Minimal Bar -->
-    <header class="py-6 px-8 max-w-7xl mx-auto w-full flex items-center justify-between">
+    <header class="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-5 sm:px-8">
         <a href="{{ url('/') }}" class="flex items-center gap-3 group">
-            <div class="w-10 h-10 rounded-xl bg-[#4A342A] flex items-center justify-center text-[#F5F1EA] shadow-md group-hover:bg-[#7D5A44] transition-colors">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#B2967D] text-[#241812] shadow-md transition-colors group-hover:bg-[#D7C9B8]">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path>
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path>
                 </svg>
             </div>
             <div>
-                <span class="text-xl font-bold tracking-tight text-[#4A342A]">Cargo<span class="text-[#B2967D]">Trace</span></span>
-                <span class="block text-[10px] uppercase tracking-widest text-[#7D5A44] font-semibold">Global Visibility Platform</span>
+                <span class="text-xl font-bold tracking-tight text-[#FAF8F5]">Cargo<span class="text-[#D7C9B8]">Trace</span></span>
+                <span class="block text-[10px] font-semibold uppercase tracking-widest text-[#E9E1D7]">Platform Visibilitas Global</span>
             </div>
         </a>
 
-        <div class="text-xs text-[#7D5A44]">
-            <span>UAS Web Programming 2</span>
+        <div class="hidden rounded-full border border-[#D7C9B8]/25 bg-[#241812]/25 px-3 py-1.5 text-xs text-[#FAF8F5]/80 sm:block">
+            <span>Platform Logistik & Pengiriman</span>
         </div>
     </header>
 
     <!-- Main Card Content -->
-    <main class="flex-1 flex items-center justify-center px-4 py-8">
-        <div class="w-full max-w-md">
+    <main class="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-8 px-4 py-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-16 lg:py-12">
+        <section class="hidden max-w-xl text-[#FAF8F5] lg:block">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[#D7C9B8]/30 bg-[#241812]/30 px-4 py-2 text-xs font-semibold tracking-wide text-[#E9E1D7] backdrop-blur-sm">
+                <span class="h-2 w-2 rounded-full bg-[#B2967D] shadow-[0_0_14px_#D7C9B8]"></span>
+                Pusat Logistik Maritim & Intermodal
+            </span>
+            <h1 class="mt-6 text-4xl font-extrabold leading-tight tracking-tight xl:text-5xl">Setiap perjalanan kargo, <span class="text-[#D7C9B8]">terpantau.</span></h1>
+            <p class="mt-5 max-w-lg text-base leading-7 text-[#FAF8F5]/75">Pantau posisi armada, status pengiriman, dan kendala operasional dari satu pusat kendali CargoTrace.</p>
+            <div class="mt-8 flex flex-wrap gap-3 text-xs font-medium text-[#FAF8F5]/85">
+                <span class="rounded-full border border-white/15 bg-white/10 px-3 py-2 backdrop-blur-sm">Pelacakan langsung</span>
+                <span class="rounded-full border border-white/15 bg-white/10 px-3 py-2 backdrop-blur-sm">Pantau status kargo</span>
+                <span class="rounded-full border border-white/15 bg-white/10 px-3 py-2 backdrop-blur-sm">Kendali operasional</span>
+            </div>
+        </section>
+
+        <div class="mx-auto w-full max-w-md lg:max-w-none">
             @if(session('success'))
                 <div class="mb-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-3">
                     <svg class="w-5 h-5 flex-shrink-0 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -61,8 +81,8 @@
     </main>
 
     <!-- Bottom Footer -->
-    <footer class="py-6 text-center text-xs text-[#7D5A44] border-t border-[#D7C9B8]/40">
-        <p>&copy; {{ date('Y') }} CargoTrace &bull; Enterprise Global Shipment Visibility & Tracking Platform.</p>
+    <footer class="relative z-10 border-t border-white/10 px-4 py-4 text-center text-[11px] text-[#FAF8F5]/65 sm:px-8 sm:py-5">
+        <p>&copy; {{ date('Y') }} CargoTrace &bull; Platform Visibilitas dan Pelacakan Kargo Global.</p>
     </footer>
 </body>
 </html>

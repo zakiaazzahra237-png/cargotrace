@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\GeocodeController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CarrierController;
@@ -7,9 +8,12 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExceptionController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ScenarioController;
 use App\Http\Controllers\ShipmentController;
 use App\Http\Controllers\TrackingController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\WarehouseController;
 use Illuminate\Support\Facades\Route;
 
 // Guest Routes
@@ -38,13 +42,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/shipments', [ShipmentController::class, 'store'])->name('shipments.store')->middleware('role:admin,operator');
     Route::get('/shipments/{shipment}', [ShipmentController::class, 'show'])->name('shipments.show');
     Route::post('/shipments/{shipment}/transition', [ShipmentController::class, 'transition'])->name('shipments.transition')->middleware('role:admin,operator');
-    
+
     // Global Map (Geospatial Fleet Tracking)
     Route::get('/global-map', [TrackingController::class, 'globalMap'])->name('global-map');
     Route::get('/tracking', [TrackingController::class, 'globalMap'])->name('tracking.index');
+    Route::get('/map/geocode', GeocodeController::class)->middleware('throttle:30,1')->name('map.geocode');
 
     // Reports & Analytics
-    Route::get('/reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
 
     // Exceptions
     Route::get('/exceptions', [ExceptionController::class, 'index'])->name('exceptions.index');
@@ -64,14 +69,17 @@ Route::middleware('auth')->group(function () {
         Route::get('/locations', [LocationController::class, 'index'])->name('locations.index');
         Route::post('/locations', [LocationController::class, 'store'])->name('locations.store');
 
-        Route::get('/warehouses', [\App\Http\Controllers\WarehouseController::class, 'index'])->name('warehouses.index');
+        Route::get('/warehouses', [WarehouseController::class, 'index'])->name('warehouses.index');
     });
 
     // Governance & Administration (Admin only)
     Route::middleware('role:admin')->group(function () {
         Route::get('/scenarios', [ScenarioController::class, 'index'])->name('scenarios.index');
+        Route::post('/scenarios', [ScenarioController::class, 'store'])->name('scenarios.store');
+        Route::patch('/scenarios/{scenario}', [ScenarioController::class, 'update'])->name('scenarios.update');
+        Route::delete('/scenarios/{scenario}', [ScenarioController::class, 'destroy'])->name('scenarios.destroy');
         Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
-        Route::get('/users', [\App\Http\Controllers\UserController::class, 'index'])->name('users.index');
-        Route::post('/users', [\App\Http\Controllers\UserController::class, 'store'])->name('users.store');
+        Route::get('/users', [UserController::class, 'index'])->name('users.index');
+        Route::post('/users', [UserController::class, 'store'])->name('users.store');
     });
 });

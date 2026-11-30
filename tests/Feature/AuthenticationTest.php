@@ -2,13 +2,9 @@
 
 namespace Tests\Feature;
 
-use App\Models\Carrier;
-use App\Models\Location;
-use App\Models\ScenarioConfig;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
@@ -27,7 +23,7 @@ class AuthenticationTest extends TestCase
         $response = $this->get('/login');
 
         $response->assertStatus(200);
-        $response->assertSee('Sign In');
+        $response->assertSee('Masuk ke CargoTrace');
         $response->assertSee('CargoTrace');
     }
 
@@ -103,6 +99,6 @@ class AuthenticationTest extends TestCase
 
         $response = $this->actingAs($admin)->get('/dashboard');
         $response->assertStatus(200);
-        $response->assertSee('Active Maritime Shipping Corridors');
+        $response->assertSee('Koridor Pengiriman Aktif');
     }
 }

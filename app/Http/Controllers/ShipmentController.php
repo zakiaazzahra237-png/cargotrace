@@ -11,12 +11,26 @@ use App\Services\ShipmentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class ShipmentController extends Controller
 {
     public function index(Request $request): View
     {
+        $request->validate([
+            'search' => ['nullable', 'string', 'max:120'],
+            'status' => ['nullable', Rule::in(Shipment::VALID_STATUSES)],
+            'scenario_id' => ['nullable', 'integer', 'exists:scenario_configs,id'],
+            'carrier_id' => ['nullable', 'integer', 'exists:carriers,id'],
+            'origin_id' => ['nullable', 'integer', 'exists:locations,id'],
+            'destination_id' => ['nullable', 'integer', 'exists:locations,id'],
+            'delayed' => ['nullable', 'boolean'],
+            'from' => ['nullable', 'date'],
+            'to' => ['nullable', 'date', 'after_or_equal:from'],
+            'sort' => ['nullable', Rule::in(['created_at', 'shipment_number', 'status', 'current_eta', 'expected_arrival'])],
+            'direction' => ['nullable', Rule::in(['asc', 'desc'])],
+        ]);
         $user = Auth::user();
         $query = Shipment::with(['customer', 'carrier', 'origin', 'destination', 'scenario']);
 
@@ -29,12 +43,26 @@ class ShipmentController extends Controller
             $search = $request->input('search');
             $query->where(function ($q) use ($search) {
                 $q->where('shipment_number', 'like', "%{$search}%")
-                  ->orWhere('cargo_type', 'like', "%{$search}%");
+                    ->orWhere('cargo_type', 'like', "%{$search}%");
             });
         }
 
         if ($request->filled('status')) {
             $query->where('status', $request->input('status'));
+        }
+
+        foreach (['carrier_id', 'origin_id', 'destination_id'] as $filter) {
+            if ($request->filled($filter)) {
+                $query->where($filter, $request->integer($filter));
+            }
+        }
+
+        if ($request->filled('from')) {
+            $query->whereDate('expected_departure', '>=', $request->date('from'));
+        }
+
+        if ($request->filled('to')) {
+            $query->whereDate('expected_arrival', '<=', $request->date('to'));
         }
 
         if ($request->filled('scenario_id')) {
@@ -45,11 +73,15 @@ class ShipmentController extends Controller
             $query->where('is_delayed', $request->boolean('delayed'));
         }
 
-        $shipments = $query->latest()->paginate(10)->withQueryString();
+        $sortOptions = ['created_at', 'shipment_number', 'status', 'current_eta', 'expected_arrival'];
+        $sort = in_array($request->input('sort'), $sortOptions, true) ? $request->input('sort') : 'created_at';
+        $direction = $request->input('direction') === 'asc' ? 'asc' : 'desc';
+        $shipments = $query->orderBy($sort, $direction)->paginate(10)->withQueryString();
         $scenarios = ScenarioConfig::where('is_active', true)->get();
         $carriers = Carrier::where('is_active', true)->get();
+        $locations = Location::where('is_active', true)->orderBy('city')->get();
 
-        return view('shipments.index', compact('shipments', 'scenarios', 'carriers'));
+        return view('shipments.index', compact('shipments', 'scenarios', 'carriers', 'locations'));
     }
 
     public function create(): View
@@ -121,11 +153,11 @@ class ShipmentController extends Controller
         $this->authorize('addTracking', $shipment);
 
         $validated = $request->validate([
-            'status' => 'required|string|in:' . implode(',', Shipment::VALID_STATUSES),
+            'status' => 'required|string|in:'.implode(',', Shipment::VALID_STATUSES),
             'event_type' => 'required|string|max:100',
             'location_name' => 'required|string|max:255',
-            'latitude' => 'nullable|numeric',
-            'longitude' => 'nullable|numeric',
+            'latitude' => 'nullable|required_with:longitude|numeric|between:-90,90',
+            'longitude' => 'nullable|required_with:latitude|numeric|between:-180,180',
             'description' => 'nullable|string|max:1000',
             'event_time' => 'nullable|date',
         ]);

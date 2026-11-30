@@ -1,44 +1,58 @@
 @extends('layouts.app')
 
-@section('title', 'Operational Dashboard')
-@section('page_title', 'Global Shipment Visibility & Tracking')
+@section('title', 'Dasbor Operasional')
+@section('page_title', 'Pusat Kendali CargoTrace')
 
 @section('content')
 <div class="space-y-6">
+    <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-cocoa">Pusat Kendali Operasional CargoTrace</p>
+            <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-espresso sm:text-3xl">Ringkasan Operasional</h2>
+            <p class="mt-1 text-sm text-cocoa">Pantau pengiriman, ketepatan waktu, dan kondisi rute dalam satu halaman.</p>
+        </div>
+        @if($scenarios->isNotEmpty())
+            <div class="rounded-xl border border-khaki bg-white px-4 py-3 text-sm shadow-xs">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-camel-dark">Skenario UAS Aktif</p>
+                <p class="mt-1 font-semibold text-espresso">{{ $scenarios->first()->name }} <span class="font-normal text-cocoa">· Batas layanan {{ $scenarios->first()->delay_threshold_hours }} jam</span></p>
+            </div>
+        @endif
+    </section>
+
     <!-- Top KPI Stat Cards -->
-    <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6 xl:gap-4">
         <!-- Total Shipments -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="bg-white p-5 rounded-2xl border border-khaki shadow-xs">
             <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Consignments</span>
-                <span class="p-1.5 rounded-lg bg-slate-100 text-slate-700">
+                <span class="text-[10px] font-bold text-camel-dark uppercase tracking-wider">Total Pengiriman</span>
+                <span class="p-1.5 rounded-lg bg-linen-dark text-cocoa">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
                     </svg>
                 </span>
             </div>
-            <div class="text-2xl font-extrabold text-slate-900">{{ $totalShipments }}</div>
-            <p class="text-[11px] text-slate-500 mt-1">Real-time database count</p>
+            <div class="text-2xl font-extrabold text-espresso">{{ $totalShipments }}</div>
+            <p class="text-[11px] text-cocoa mt-1">Jumlah seluruh pengiriman</p>
         </div>
 
         <!-- In Transit -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="bg-white p-5 rounded-2xl border border-khaki shadow-xs">
             <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">In Transit</span>
-                <span class="p-1.5 rounded-lg bg-blue-50 text-blue-600">
+                <span class="text-[10px] font-bold text-camel-dark uppercase tracking-wider">Dalam Perjalanan</span>
+                <span class="p-1.5 rounded-lg bg-khaki-light text-cocoa">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                     </svg>
                 </span>
             </div>
-            <div class="text-2xl font-extrabold text-blue-600">{{ $inTransitCount }}</div>
-            <p class="text-[11px] text-blue-600 mt-1">Active international voyages</p>
+            <div class="text-2xl font-extrabold text-cocoa">{{ $inTransitCount }}</div>
+            <p class="text-[11px] text-cocoa mt-1">Pengiriman yang sedang berjalan</p>
         </div>
 
         <!-- Delivered -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="bg-white p-5 rounded-2xl border border-khaki shadow-xs">
             <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Delivered</span>
+                <span class="text-[10px] font-bold text-camel-dark uppercase tracking-wider">Terkirim</span>
                 <span class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
@@ -46,13 +60,13 @@
                 </span>
             </div>
             <div class="text-2xl font-extrabold text-emerald-600">{{ $deliveredCount }}</div>
-            <p class="text-[11px] text-emerald-600 mt-1">Port clearance completed</p>
+            <p class="text-[11px] text-emerald-600 mt-1">Pengiriman telah selesai</p>
         </div>
 
         <!-- Delayed -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="bg-white p-5 rounded-2xl border border-khaki shadow-xs">
             <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Delayed</span>
+                <span class="text-[10px] font-bold text-camel-dark uppercase tracking-wider">Terlambat</span>
                 <span class="p-1.5 rounded-lg bg-amber-50 text-amber-600">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -60,13 +74,13 @@
                 </span>
             </div>
             <div class="text-2xl font-extrabold text-amber-600">{{ $delayedCount }}</div>
-            <p class="text-[11px] text-amber-600 mt-1">Exceeded standard SLA</p>
+            <p class="text-[11px] text-amber-600 mt-1">Melewati batas waktu layanan</p>
         </div>
 
         <!-- Open Exceptions -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs col-span-2 sm:col-span-1">
+        <div class="bg-white p-5 rounded-2xl border border-khaki shadow-xs col-span-2 sm:col-span-1">
             <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Active Exceptions</span>
+                <span class="text-[10px] font-bold text-camel-dark uppercase tracking-wider">Kendala Aktif</span>
                 <span class="p-1.5 rounded-lg bg-rose-50 text-rose-600">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
@@ -74,147 +88,200 @@
                 </span>
             </div>
             <div class="text-2xl font-extrabold text-rose-600">{{ $openExceptionsCount }}</div>
-            <p class="text-[11px] text-rose-600 mt-1">Action required by ops</p>
+            <p class="text-[11px] text-rose-600 mt-1">Perlu ditindaklanjuti tim operasional</p>
         </div>
-    </div>
 
-    <!-- ACTIVE SHIPPING CORRIDORS SECTION -->
-    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-100">
-            <div>
-                <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-                    <h2 class="text-base font-bold text-slate-900 uppercase tracking-wide">Active Maritime Shipping Corridors</h2>
-                </div>
-                <p class="text-xs text-slate-500 mt-0.5">Primary international trade lanes, SLA thresholds, and real-time corridor metrics.</p>
+        <!-- On-time Rate -->
+        <div class="bg-white p-5 rounded-2xl border border-khaki shadow-xs col-span-2 sm:col-span-1">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] font-bold text-camel-dark uppercase tracking-wider">Ketepatan Waktu</span>
+                <span class="p-1.5 rounded-lg bg-linen-dark text-cocoa">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l2.5 2.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </span>
             </div>
-            <span class="text-[11px] font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-lg border border-slate-200">
-                All Corridors Monitored
-            </span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            @foreach($scenarios as $scenario)
-                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between space-y-3">
-                    <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-bold tracking-wider uppercase bg-slate-900 text-white">
-                                {{ $scenario->route_code }}
-                            </span>
-                            <span class="text-xs font-bold text-slate-600 font-mono">Max SLA: {{ $scenario->delay_threshold_hours }}h</span>
-                        </div>
-                        <h3 class="text-sm font-bold text-slate-900 leading-tight mb-1">{{ $scenario->name }}</h3>
-                        <p class="text-xs text-slate-500 line-clamp-2 mb-3">{{ $scenario->route_description }}</p>
-                    </div>
-
-                    <div class="pt-3 border-t border-slate-200/80 space-y-1.5 text-xs">
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-500">Primary Risk Factor:</span>
-                            <span class="font-semibold text-rose-700">{{ $scenario->primary_exception }}</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-slate-500">Key Performance Metric:</span>
-                            <span class="font-semibold text-blue-600">{{ $scenario->target_kpi }}</span>
-                        </div>
-                        <div class="flex items-center justify-between pt-1 font-mono text-[11px]">
-                            <span class="text-slate-500">Active Consignments:</span>
-                            <span class="font-bold text-slate-900">{{ $scenario->shipments_count }} ({{ $scenario->delayed_shipments_count }} delayed)</span>
-                        </div>
-                    </div>
-                </div>
-            @endforeach
+            <div class="text-2xl font-extrabold text-espresso">{{ number_format($onTimeRate, 1) }}%</div>
+            <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-linen-dark">
+                <div class="h-full rounded-full bg-cocoa transition-all" style="width: {{ $onTimeRate }}%"></div>
+            </div>
         </div>
     </div>
 
-    <!-- Charts & Analytics Section -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Shipment Analytics -->
+    <div class="grid grid-cols-1 gap-5 xl:grid-cols-3">
         <!-- Status Distribution Chart -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs lg:col-span-1">
-            <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-1">Fleet Lifecycle Status</h2>
-            <p class="text-xs text-slate-500 mb-4">Consignments distribution across state machine</p>
-            <div class="relative h-56 flex items-center justify-center">
+        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-khaki shadow-sm">
+            <h2 class="text-sm font-bold text-espresso uppercase tracking-wide mb-1">Sebaran Status Pengiriman</h2>
+            <p class="text-xs text-cocoa mb-4">Jumlah pengiriman pada setiap tahap perjalanan.</p>
+            <div class="relative h-52 flex items-center justify-center">
                 <canvas id="statusChart"></canvas>
             </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+            <div class="mt-4 pt-3 border-t border-khaki-light grid grid-cols-2 gap-2 text-xs">
                 @foreach($statusDistribution as $st => $val)
-                    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
-                        <span class="text-slate-500 text-[11px] font-medium">{{ $st }}</span>
-                        <span class="font-bold text-slate-900 font-mono">{{ $val }}</span>
+                    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-linen-light border border-khaki">
+                        <span class="text-cocoa text-[11px] font-medium">{{ [
+                            'CREATED' => 'Dibuat',
+                            'BOOKED' => 'Dijadwalkan',
+                            'PICKED_UP' => 'Dijemput',
+                            'IN_TRANSIT' => 'Dalam Perjalanan',
+                            'DELIVERED' => 'Terkirim',
+                        ][$st] ?? $st }}</span>
+                        <span class="font-bold text-espresso font-mono">{{ $val }}</span>
                     </div>
                 @endforeach
             </div>
         </div>
 
-        <!-- Recent Shipments Table -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs lg:col-span-2">
+        <!-- Carrier Volume Chart -->
+        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-khaki shadow-sm">
+            <h2 class="text-sm font-bold text-espresso uppercase tracking-wide mb-1">Volume per Armada</h2>
+            <p class="text-xs text-cocoa mb-4">Jumlah pengiriman yang ditangani setiap mitra logistik.</p>
+            @if($shipmentVolumeByCarrier->isNotEmpty())
+                <div class="relative h-64">
+                    <canvas id="carrierVolumeChart"></canvas>
+                </div>
+            @else
+                <div class="flex h-64 items-center justify-center rounded-xl bg-linen-light text-sm text-camel-dark">Belum ada aktivitas armada.</div>
+            @endif
+        </div>
+
+        <!-- Exception Distribution Chart -->
+        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-khaki shadow-sm">
+            <h2 class="text-sm font-bold text-espresso uppercase tracking-wide mb-1">Kendala Operasional</h2>
+            <p class="text-xs text-cocoa mb-4">Kendala aktif dikelompokkan berdasarkan penyebab.</p>
+            @if($exceptionDistribution->isNotEmpty())
+                <div class="relative h-52 flex items-center justify-center">
+                    <canvas id="exceptionChart"></canvas>
+                </div>
+                <div class="mt-3 space-y-2">
+                    @foreach($exceptionDistribution as $type => $count)
+                        <div class="flex items-center justify-between border-b border-khaki-light pb-2 text-xs last:border-0">
+                            <span class="text-cocoa">{{ [
+                                'CUSTOMS_HOLD' => 'Tertahan Bea Cukai',
+                                'WEATHER_DELAY' => 'Keterlambatan Cuaca',
+                                'PORT_CONGESTION' => 'Kepadatan Pelabuhan',
+                                'DAMAGED' => 'Barang Rusak',
+                                'MISROUTED' => 'Salah Rute',
+                                'DOCUMENTATION_ISSUE' => 'Masalah Dokumen',
+                            ][$type] ?? ucwords(str_replace('_', ' ', strtolower($type))) }}</span>
+                            <span class="font-bold text-espresso">{{ $count }}</span>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <div class="flex h-64 items-center justify-center rounded-xl bg-linen-light text-sm text-camel-dark">Tidak ada kendala aktif.</div>
+            @endif
+        </div>
+    </div>
+
+    <!-- Active Shipping Corridors -->
+    <section class="bg-white p-5 sm:p-6 rounded-2xl border border-khaki shadow-sm">
+        <div class="mb-5 flex flex-col gap-2 border-b border-khaki-light pb-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h2 class="text-base font-bold text-espresso">Koridor Pengiriman Aktif</h2>
+                <p class="mt-1 text-xs text-cocoa">Risiko rute dan target layanan untuk jalur yang dipantau.</p>
+            </div>
+            <span class="w-fit rounded-lg border border-khaki bg-linen-dark px-3 py-1 text-[11px] font-semibold text-cocoa-dark">Semua koridor dipantau</span>
+        </div>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+            @forelse($scenarios as $scenario)
+                <article class="flex flex-col justify-between space-y-3 rounded-xl border border-khaki bg-linen-light p-4">
+                    <div>
+                        <div class="mb-2 flex items-center justify-between gap-2">
+                            <span class="rounded-md bg-espresso px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">{{ $scenario->route_code }}</span>
+                            <span class="font-mono text-xs font-bold text-cocoa">{{ $scenario->delay_threshold_hours }} jam</span>
+                        </div>
+                        <h3 class="text-sm font-bold leading-tight text-espresso">{{ $scenario->name }}</h3>
+                        <p class="mt-1 line-clamp-2 text-xs text-cocoa">{{ $scenario->route_description }}</p>
+                    </div>
+                    <div class="space-y-2 border-t border-khaki pt-3 text-xs">
+                        <div class="flex items-center justify-between gap-2"><span class="text-camel-dark">Risiko utama</span><span class="text-right font-semibold text-rose-700">{{ $scenario->primary_exception }}</span></div>
+                        <div class="flex items-center justify-between gap-2"><span class="text-camel-dark">Target KPI</span><span class="text-right font-semibold text-cocoa">{{ $scenario->target_kpi }}</span></div>
+                        <div class="flex items-center justify-between gap-2 font-mono text-[11px]"><span class="text-camel-dark">Pengiriman / terlambat</span><span class="font-bold text-espresso">{{ $scenario->shipments_count }} / {{ $scenario->delayed_shipments_count }}</span></div>
+                    </div>
+                </article>
+            @empty
+                <p class="text-sm text-camel-dark">Belum ada skenario rute aktif.</p>
+            @endforelse
+        </div>
+    </section>
+
+    <!-- Recent Shipments Table -->
+    <div class="bg-white p-5 sm:p-6 rounded-2xl border border-khaki shadow-sm">
             <div class="flex items-center justify-between mb-4">
                 <div>
-                    <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wide">Recent Consignments</h2>
-                    <p class="text-xs text-slate-500">Live voyage status and telemetry ETA</p>
+                    <h2 class="text-sm font-bold text-espresso uppercase tracking-wide">Pengiriman Terbaru</h2>
+                    <p class="text-xs text-cocoa">Status perjalanan dan perkiraan waktu tiba</p>
                 </div>
-                <a href="{{ route('shipments.index') }}" class="text-xs font-semibold text-blue-600 hover:text-blue-800 transition-colors">
-                    View All &rarr;
+                <a href="{{ route('shipments.index') }}" class="text-xs font-semibold text-cocoa hover:text-cocoa-dark transition-colors">
+                    Lihat Semua &rarr;
                 </a>
             </div>
 
             <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs">
+                <table class="w-full min-w-[760px] text-left text-xs">
                     <thead>
-                        <tr class="border-b border-slate-200 text-slate-400 uppercase tracking-wider text-[10px]">
-                            <th class="py-2.5 font-bold">Consignment #</th>
-                            <th class="py-2.5 font-bold">Route</th>
-                            <th class="py-2.5 font-bold">Carrier</th>
-                            <th class="py-2.5 font-bold">Status</th>
-                            <th class="py-2.5 font-bold">ETA / Delay</th>
-                            <th class="py-2.5 font-bold text-right">Action</th>
+                        <tr class="border-b border-khaki text-camel-dark uppercase tracking-wider text-[10px]">
+                            <th class="py-3 pr-4 font-bold whitespace-nowrap">No. Pengiriman</th>
+                            <th class="py-3 pr-4 font-bold whitespace-nowrap">Rute</th>
+                            <th class="py-3 pr-4 font-bold whitespace-nowrap">Mitra Logistik</th>
+                            <th class="py-3 pr-4 font-bold whitespace-nowrap">Status</th>
+                            <th class="py-3 pr-4 font-bold whitespace-nowrap">ETA / Keterlambatan</th>
+                            <th class="py-3 font-bold text-right whitespace-nowrap">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100">
+                    <tbody class="divide-y divide-khaki-light">
                         @forelse($recentShipments as $s)
-                            <tr class="hover:bg-slate-50/80 transition-colors">
-                                <td class="py-3 font-mono font-bold text-slate-900">
+                            <tr class="hover:bg-linen-light transition-colors">
+                                <td class="py-4 pr-4 font-mono font-bold text-espresso whitespace-nowrap">
                                     {{ $s->shipment_number }}
                                 </td>
-                                <td class="py-3 text-slate-600">
-                                    <span class="font-semibold text-slate-800">{{ $s->origin->city }}</span> &rarr; <span class="font-semibold text-slate-800">{{ $s->destination->city }}</span>
+                                <td class="py-4 pr-4 text-cocoa whitespace-nowrap">
+                                    <span class="font-semibold text-espresso">{{ $s->origin->city }}</span> &rarr; <span class="font-semibold text-espresso">{{ $s->destination->city }}</span>
                                 </td>
-                                <td class="py-3 text-slate-600">
+                                <td class="py-4 pr-4 text-cocoa whitespace-nowrap">
                                     {{ $s->carrier->name }}
                                 </td>
-                                <td class="py-3">
+                                <td class="py-4 pr-4 whitespace-nowrap">
                                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase
                                         @if($s->status === 'DELIVERED') bg-emerald-100 text-emerald-800
-                                        @elseif($s->status === 'IN_TRANSIT') bg-blue-100 text-blue-800
+                                        @elseif($s->status === 'IN_TRANSIT') bg-khaki-light text-cocoa-dark
                                         @elseif($s->status === 'PICKED_UP') bg-indigo-100 text-indigo-800
-                                        @else bg-slate-100 text-slate-800 @endif">
-                                        {{ $s->status }}
+                                        @else bg-linen-dark text-espresso @endif">
+                                        {{ [
+                                            'CREATED' => 'DIBUAT',
+                                            'BOOKED' => 'DIJADWALKAN',
+                                            'PICKED_UP' => 'DIJEMPUT',
+                                            'IN_TRANSIT' => 'DALAM PERJALANAN',
+                                            'DELIVERED' => 'TERKIRIM',
+                                        ][$s->status] ?? $s->status }}
                                     </span>
                                 </td>
-                                <td class="py-3">
+                                <td class="py-4 pr-4 whitespace-nowrap">
                                     @if($s->is_delayed)
                                         <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">
-                                            +{{ $s->delay_hours }}h Delay
+                                            Terlambat {{ $s->delay_hours }} jam
                                         </span>
                                     @else
-                                        <span class="text-emerald-700 font-semibold text-[11px]">On Time</span>
+                                        <span class="text-emerald-700 font-semibold text-[11px]">Tepat Waktu</span>
                                     @endif
                                 </td>
-                                <td class="py-3 text-right">
+                                <td class="py-4 text-right">
                                     <a href="{{ route('shipments.show', $s->id) }}"
-                                        class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-900 hover:text-white text-[11px] font-semibold text-slate-700 transition-all">
-                                        Inspect
+                                        class="px-2.5 py-1 rounded-lg bg-linen-dark hover:bg-espresso hover:text-white text-[11px] font-semibold text-cocoa-dark transition-all">
+                                        Detail
                                     </a>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="py-6 text-center text-slate-400">No shipments found.</td>
+                                <td colspan="6" class="py-6 text-center text-camel-dark">Belum ada pengiriman.</td>
                             </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
-        </div>
     </div>
 </div>
 @endsection
@@ -224,7 +291,14 @@
     document.addEventListener('DOMContentLoaded', function () {
         const ctx = document.getElementById('statusChart').getContext('2d');
         const data = @json(array_values($statusDistribution));
-        const labels = @json(array_keys($statusDistribution));
+        const statusTranslations = {
+            CREATED: 'Dibuat',
+            BOOKED: 'Dijadwalkan',
+            PICKED_UP: 'Dijemput',
+            IN_TRANSIT: 'Dalam Perjalanan',
+            DELIVERED: 'Terkirim'
+        };
+        const labels = @json(array_keys($statusDistribution)).map((status) => statusTranslations[status] ?? status);
 
         new Chart(ctx, {
             type: 'doughnut',
@@ -233,14 +307,14 @@
                 datasets: [{
                     data: data,
                     backgroundColor: [
-                        '#94A3B8', // CREATED
-                        '#64748B', // BOOKED
-                        '#3B82F6', // PICKED_UP
-                        '#0284C7', // IN_TRANSIT
-                        '#10B981'  // DELIVERED
+                        '#D7C9B8', // CREATED
+                        '#B2967D', // BOOKED
+                        '#9B7F66', // PICKED_UP
+                        '#7D5A44', // IN_TRANSIT
+                        '#6F7F5F'  // DELIVERED
                     ],
                     borderWidth: 2,
-                    borderColor: '#FFFFFF'
+                    borderColor: '#FAF8F5'
                 }]
             },
             options: {
@@ -252,13 +326,73 @@
                         labels: {
                             boxWidth: 10,
                             font: { size: 10, family: "'Plus Jakarta Sans', sans-serif" },
-                            color: '#475569'
+                            color: '#7D5A44'
                         }
                     }
                 },
                 cutout: '70%'
             }
         });
+
+        const carrierCanvas = document.getElementById('carrierVolumeChart');
+        if (carrierCanvas) {
+            new Chart(carrierCanvas, {
+                type: 'bar',
+                data: {
+                    labels: @json($shipmentVolumeByCarrier->pluck('carrier')->values()),
+                    datasets: [{
+                        data: @json($shipmentVolumeByCarrier->pluck('shipments')->values()),
+                        backgroundColor: '#9B7F66',
+                        borderRadius: 8,
+                        maxBarThickness: 42
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { color: '#7D5A44' } },
+                        y: { beginAtZero: true, ticks: { precision: 0, color: '#7D5A44' }, grid: { color: '#ECE5D8' } }
+                    }
+                }
+            });
+        }
+
+        const exceptionCanvas = document.getElementById('exceptionChart');
+        if (exceptionCanvas) {
+            const exceptionTranslations = {
+                CUSTOMS_HOLD: 'Tertahan Bea Cukai',
+                WEATHER_DELAY: 'Keterlambatan Cuaca',
+                PORT_CONGESTION: 'Kepadatan Pelabuhan',
+                DAMAGED: 'Barang Rusak',
+                MISROUTED: 'Salah Rute',
+                DOCUMENTATION_ISSUE: 'Masalah Dokumen'
+            };
+            const exceptionLabels = @json($exceptionDistribution->keys()->values());
+            new Chart(exceptionCanvas, {
+                type: 'pie',
+                data: {
+                    labels: exceptionLabels.map((label) => exceptionTranslations[label] ?? label.replaceAll('_', ' ')),
+                    datasets: [{
+                        data: @json($exceptionDistribution->values()),
+                        backgroundColor: ['#7D5A44', '#B2967D', '#9B7F66', '#6F7F5F', '#C4B29E', '#664834'],
+                        borderColor: '#FAF8F5',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 10, color: '#7D5A44', font: { size: 9 } }
+                        }
+                    }
+                }
+            });
+        }
     });
 </script>
 @endpush

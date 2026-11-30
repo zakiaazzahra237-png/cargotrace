@@ -1,58 +1,86 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CargoTrace
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+CargoTrace is a Laravel shipment visibility and operations control tower for international cargo. It demonstrates shipment lifecycle management, tracking history, delay and exception monitoring, role-based access, operational dashboards, a Leaflet map, and a JSON REST API.
 
-## About Laravel
+## Requirements
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.3+, Composer, Node.js and npm
+- SQLite for local development, or MySQL for a shared deployment database
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Local setup
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+copy .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm install
+npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Open `http://127.0.0.1:8000`. Demo accounts created by the seeder:
 
-## Contributing
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@cargotrace.com` | `password123` |
+| Operator | `operator@cargotrace.com` | `password123` |
+| Customer | `budi@globalindotech.com` | `password123` |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+These credentials are for local demonstrations only. Change them before exposing a seeded environment to the internet. Do not run the demo seeder on a public production environment.
 
-## Code of Conduct
+## Roles
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- **Admin:** manage operational records and users, view audit logs, and remove records.
+- **Operator:** register shipments, update lifecycle status and tracking events, and report or resolve exceptions.
+- **Customer:** view their own shipments, tracking history, dashboard, map and reports.
 
-## Security Vulnerabilities
+## Main capabilities
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Lifecycle: `CREATED → BOOKED → PICKED_UP → IN_TRANSIT → DELIVERED`; invalid transitions are rejected and delivery is terminal.
+- ETA and delay severity are calculated from each route scenario's threshold. Demo scenarios use 12, 18 and 24 hours.
+- Operational exceptions create tracking history and customer notifications.
+- Dashboard and reports use database records; shipment listings support filters, sorting and server-side pagination.
+- Global map uses Leaflet with OpenStreetMap, Esri imagery and CARTO attribution. Search can find shipments locally or geocode a place through OpenStreetMap Nominatim.
+- Payments, physical GPS hardware, machine learning and microservices are outside this project's scope.
 
-## License
+## REST API
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Base path: `/api`. All endpoints except `POST /auth/login` require `Authorization: Bearer <token>` and return JSON. Login returns the plain token once; only its SHA-256 hash is stored. Revoke it using `POST /auth/logout`.
+
+| Method | Endpoint | Access |
+| --- | --- | --- |
+| POST | `/auth/login` | Public, rate limited |
+| GET, POST | `/auth/me`, `/auth/logout` | Authenticated |
+| GET, POST, GET id, PUT id, DELETE id | `/shipments` | Read is tenant scoped; writes require Admin/Operator; delete Admin |
+| GET | `/shipments/{id}/tracking` | Authenticated, tenant scoped |
+| POST | `/shipments/{id}/transition` | Admin/Operator |
+| GET, POST, GET id, PUT id, DELETE id | `/carriers` | Read authenticated; writes Admin/Operator; delete Admin |
+| GET, POST, GET id, PUT id, DELETE id | `/locations` | Read authenticated; writes Admin/Operator; delete Admin |
+| GET, POST, GET id, PUT id, DELETE id | `/exceptions` | Read tenant scoped; writes Admin/Operator; delete Admin |
+| POST | `/exceptions/{id}/resolve` | Admin/Operator |
+| GET | `/geocode?q=Jakarta` | Authenticated; proxies Nominatim, rate limited |
+
+Shipment list filters: `search`, `status`, `carrier_id`, `origin_id`, `destination_id`, `from`, `to`, `delayed`, `sort`, `direction`, `per_page`. Allowed sort fields are `created_at`, `shipment_number`, `status`, `current_eta`, and `expected_arrival`; page size is capped at 100. Validation errors return 422, missing/invalid token 401, insufficient role 403, and inaccessible customer shipment 404.
+
+Import [`postman/CargoTrace.postman_collection.json`](postman/CargoTrace.postman_collection.json) into Postman. Set `base_url` to the local or deployed address. Run **Login** first; its test script saves the token for the collection.
+
+## Project documentation
+
+- [Architecture and ERD](docs/architecture.md)
+- [Data dictionary](docs/data-dictionary.md)
+- [UAS brief checklist](docs/uas-checklist.md)
+
+## Tests
+
+```bash
+php artisan test --compact
+```
+
+Feature tests cover authentication, tenant isolation, lifecycle transitions, role restrictions, exception handling, dashboard access and API behavior.
+
+## Deployment notes
+
+Deployment means publishing the application to a hosting platform so it receives a public HTTPS URL. A hosted Laravel app needs a persistent production database, a secret `APP_KEY`, `APP_ENV=production`, `APP_DEBUG=false`, and a configured `APP_URL`. Build assets with `npm run build`, run migrations with `php artisan migrate --force`, and provision the first administrator through a secure one-time process. Never use the demo passwords on a public deployment.
+
+The Laravel Cloud target still needs a connected Git provider, an authorized Cloud account, region/instance selection, and production database provisioning. See [the deployment checklist](docs/uas-checklist.md#deployment-checklist) before release.

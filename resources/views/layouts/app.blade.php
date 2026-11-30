@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full bg-slate-50">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full bg-[#F5F1EA]">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,22 +18,22 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="h-full bg-slate-50 text-slate-900 flex antialiased selection:bg-blue-600 selection:text-white font-sans">
+<body class="h-full bg-[#F5F1EA] text-[#4A342A] flex antialiased selection:bg-[#B2967D] selection:text-white font-sans">
 
-    <!-- SIDEBAR (Dark Navy / Slate - Matching Reference) -->
-    <aside class="w-64 bg-[#0F172A] text-slate-300 flex flex-col justify-between flex-shrink-0 min-h-screen border-r border-slate-800 z-40 select-none">
+    <!-- SIDEBAR (Rich Deep Espresso with Warm Camel Highlights) -->
+    <aside class="w-64 shrink-0 bg-espresso-deep text-khaki flex flex-col justify-between min-h-screen max-h-screen overflow-y-auto border-r border-espresso-light z-40 select-none">
         <div>
             <!-- Brand Logo -->
-            <div class="h-18 px-6 border-b border-slate-800 flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+            <div class="h-18 px-6 border-b border-[#3D2C22] flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[#B2967D] text-[#241812] flex items-center justify-center font-bold shadow-md shadow-black/20">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path>
                     </svg>
                 </div>
                 <div>
-                    <span class="text-base font-bold tracking-tight text-white">Cargo<span class="text-blue-400">Trace</span></span>
-                    <span class="block text-[9px] uppercase tracking-widest text-slate-400 font-semibold">Global Visibility</span>
+                    <span class="text-base font-bold tracking-tight text-[#FAF8F5]">Cargo<span class="text-[#B2967D]">Trace</span></span>
+                    <span class="block text-[9px] uppercase tracking-widest text-[#B2967D] font-semibold">Global Visibility</span>
                 </div>
             </div>
 
@@ -41,14 +41,14 @@
             <nav class="p-4 space-y-6 text-sm">
                 <!-- MAIN MENU -->
                 <div>
-                    <div class="px-3 pb-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <div class="px-3 pb-2 text-[10px] font-bold text-[#B2967D] uppercase tracking-wider">
                         Main Menu (Menu Utama)
                     </div>
                     <div class="space-y-1">
                         <!-- Dashboard -->
                         <a href="{{ route('dashboard') }}"
-                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('dashboard') ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/60' }}">
-                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('dashboard') ? 'text-blue-600' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('dashboard') ? 'bg-[#FAF8F5] text-[#241812] shadow-sm font-bold' : 'text-[#D7C9B8] hover:text-white hover:bg-[#3D2C22]/70' }}">
+                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('dashboard') ? 'text-[#B2967D]' : 'text-[#9B7F66]' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
                             </svg>
                             <span>Dashboard</span>
@@ -56,8 +56,8 @@
 
                         <!-- Shipments -->
                         <a href="{{ route('shipments.index') }}"
-                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('shipments.*') ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/60' }}">
-                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('shipments.*') ? 'text-blue-600' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('shipments.*') ? 'bg-[#FAF8F5] text-[#241812] shadow-sm font-bold' : 'text-[#D7C9B8] hover:text-white hover:bg-[#3D2C22]/70' }}">
+                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('shipments.*') ? 'text-[#B2967D]' : 'text-[#9B7F66]' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
                             </svg>
                             <span>Shipments</span>
@@ -65,8 +65,8 @@
 
                         <!-- Global Map -->
                         <a href="{{ route('global-map') }}"
-                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('global-map') || request()->routeIs('tracking.*') ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/60' }}">
-                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('global-map') || request()->routeIs('tracking.*') ? 'text-blue-600' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('global-map') || request()->routeIs('tracking.*') ? 'bg-[#FAF8F5] text-[#241812] shadow-sm font-bold' : 'text-[#D7C9B8] hover:text-white hover:bg-[#3D2C22]/70' }}">
+                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('global-map') || request()->routeIs('tracking.*') ? 'text-[#B2967D]' : 'text-[#9B7F66]' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             </svg>
                             <span>Global Map</span>
@@ -74,8 +74,8 @@
 
                         <!-- Reports -->
                         <a href="{{ route('reports.index') }}"
-                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('reports.*') ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/60' }}">
-                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('reports.*') ? 'text-blue-600' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('reports.*') ? 'bg-[#FAF8F5] text-[#241812] shadow-sm font-bold' : 'text-[#D7C9B8] hover:text-white hover:bg-[#3D2C22]/70' }}">
+                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('reports.*') ? 'text-[#B2967D]' : 'text-[#9B7F66]' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                             </svg>
                             <span>Reports</span>
@@ -83,16 +83,16 @@
 
                         <!-- Notifications -->
                         <a href="{{ route('notifications.index') }}"
-                            class="flex items-center justify-between px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('notifications.*') ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/60' }}">
+                            class="flex items-center justify-between px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('notifications.*') ? 'bg-[#FAF8F5] text-[#241812] shadow-sm font-bold' : 'text-[#D7C9B8] hover:text-white hover:bg-[#3D2C22]/70' }}">
                             <div class="flex items-center gap-3">
-                                <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('notifications.*') ? 'text-blue-600' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('notifications.*') ? 'text-[#B2967D]' : 'text-[#9B7F66]' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
                                 </svg>
                                 <span>Notifications</span>
                             </div>
                             @php $unreadCount = auth()->user()->notifications()->where('is_read', false)->count(); @endphp
                             @if($unreadCount > 0)
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white">{{ $unreadCount }}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#B2967D] text-[#241812]">{{ $unreadCount }}</span>
                             @endif
                         </a>
                     </div>
@@ -100,14 +100,14 @@
 
                 <!-- ADMINISTRATION -->
                 <div>
-                    <div class="px-3 pb-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <div class="px-3 pb-2 text-[10px] font-bold text-[#B2967D] uppercase tracking-wider">
                         Administration (Administrasi)
                     </div>
                     <div class="space-y-1">
                         <!-- Carriers -->
                         <a href="{{ route('carriers.index') }}"
-                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('carriers.*') ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/60' }}">
-                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('carriers.*') ? 'text-blue-600' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('carriers.*') ? 'bg-[#FAF8F5] text-[#241812] shadow-sm font-bold' : 'text-[#D7C9B8] hover:text-white hover:bg-[#3D2C22]/70' }}">
+                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('carriers.*') ? 'text-[#B2967D]' : 'text-[#9B7F66]' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
                             </svg>
                             <span>Carriers</span>
@@ -115,8 +115,8 @@
 
                         <!-- Locations / Hubs -->
                         <a href="{{ route('locations.index') }}"
-                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('locations.*') ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/60' }}">
-                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('locations.*') ? 'text-blue-600' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('locations.*') ? 'bg-[#FAF8F5] text-[#241812] shadow-sm font-bold' : 'text-[#D7C9B8] hover:text-white hover:bg-[#3D2C22]/70' }}">
+                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('locations.*') ? 'text-[#B2967D]' : 'text-[#9B7F66]' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                             </svg>
@@ -125,8 +125,8 @@
 
                         <!-- Warehouses -->
                         <a href="{{ route('warehouses.index') }}"
-                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('warehouses.*') ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/60' }}">
-                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('warehouses.*') ? 'text-blue-600' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('warehouses.*') ? 'bg-[#FAF8F5] text-[#241812] shadow-sm font-bold' : 'text-[#D7C9B8] hover:text-white hover:bg-[#3D2C22]/70' }}">
+                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('warehouses.*') ? 'text-[#B2967D]' : 'text-[#9B7F66]' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
                             </svg>
                             <span>Warehouses</span>
@@ -134,8 +134,8 @@
 
                         <!-- Users -->
                         <a href="{{ route('users.index') }}"
-                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('users.*') ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/60' }}">
-                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('users.*') ? 'text-blue-600' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('users.*') ? 'bg-[#FAF8F5] text-[#241812] shadow-sm font-bold' : 'text-[#D7C9B8] hover:text-white hover:bg-[#3D2C22]/70' }}">
+                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('users.*') ? 'text-[#B2967D]' : 'text-[#9B7F66]' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
                             </svg>
                             <span>Users</span>
@@ -143,8 +143,8 @@
 
                         <!-- Audit Logs -->
                         <a href="{{ route('audit-logs.index') }}"
-                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('audit-logs.*') ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-300 hover:text-white hover:bg-slate-800/60' }}">
-                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('audit-logs.*') ? 'text-blue-600' : 'text-slate-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all {{ request()->routeIs('audit-logs.*') ? 'bg-[#FAF8F5] text-[#241812] shadow-sm font-bold' : 'text-[#D7C9B8] hover:text-white hover:bg-[#3D2C22]/70' }}">
+                            <svg class="w-4 h-4 flex-shrink-0 {{ request()->routeIs('audit-logs.*') ? 'text-[#B2967D]' : 'text-[#9B7F66]' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                             </svg>
                             <span>Audit Logs</span>
@@ -155,18 +155,18 @@
         </div>
 
         <!-- Sidebar Footer / User Profile & Logout -->
-        <div class="p-4 border-t border-slate-800 bg-[#0B132B]">
+        <div class="p-4 border-t border-[#3D2C22] bg-[#1B110B]">
             <div class="flex items-center justify-between mb-3">
                 <div class="flex items-center gap-2.5 overflow-hidden">
-                    <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+                    <div class="w-8 h-8 rounded-lg bg-[#B2967D] text-[#241812] flex items-center justify-center font-bold text-xs flex-shrink-0">
                         {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                     </div>
                     <div class="overflow-hidden">
-                        <p class="text-xs font-semibold text-white truncate">Trace System: {{ auth()->user()->isAdmin() ? 'Admin' : auth()->user()->name }}</p>
-                        <p class="text-[10px] text-slate-400 truncate">{{ auth()->user()->email }}</p>
+                        <p class="text-xs font-semibold text-[#FAF8F5] truncate">Trace System: {{ auth()->user()->isAdmin() ? 'Admin' : auth()->user()->name }}</p>
+                        <p class="text-[10px] text-[#C4B29E] truncate">{{ auth()->user()->email }}</p>
                     </div>
                 </div>
-                <span class="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700">
+                <span class="px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-[#3D2C22] text-[#D7C9B8] border border-[#523B2E]">
                     {{ strtoupper(auth()->user()->role) }}
                 </span>
             </div>
@@ -174,7 +174,7 @@
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit"
-                    class="w-full py-1.5 px-3 rounded-lg border border-slate-800 hover:bg-rose-950/40 hover:border-rose-900/60 hover:text-rose-400 text-slate-400 text-xs font-medium flex items-center justify-center gap-2 transition-all">
+                    class="w-full py-1.5 px-3 rounded-lg border border-[#3D2C22] hover:bg-rose-950/40 hover:border-rose-900/60 hover:text-rose-400 text-[#C4B29E] text-xs font-medium flex items-center justify-center gap-2 transition-all">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
                     </svg>
@@ -187,30 +187,27 @@
     <!-- MAIN WRAPPER -->
     <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
         <!-- TOPBAR -->
-        <header class="h-16 bg-white border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-30 shadow-xs">
-            <div class="flex items-center gap-3">
-                <h1 class="text-lg font-bold text-slate-800 tracking-tight">@yield('page_title', 'CargoTrace Visibility')</h1>
-                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-                    Live System
-                </span>
+        <header class="min-h-16 bg-white border-b border-khaki px-5 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 sticky top-0 z-30 shadow-xs">
+            <div class="min-w-0">
+                <h1 class="text-base sm:text-lg font-bold text-espresso tracking-tight">@yield('page_title', 'CargoTrace Visibility')</h1>
             </div>
 
-            <div class="flex items-center gap-4">
-                <div class="text-xs text-slate-500 font-mono hidden sm:block">
+            <div class="ml-auto flex items-center gap-3 sm:gap-4">
+                <div class="text-xs text-cocoa font-mono hidden md:block">
                     {{ now()->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB
                 </div>
                 <!-- Role Pill -->
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider
-                    @if(auth()->user()->isAdmin()) bg-amber-100 text-amber-800 border border-amber-300
-                    @elseif(auth()->user()->isOperator()) bg-blue-100 text-blue-800 border border-blue-300
-                    @else bg-emerald-100 text-emerald-800 border border-emerald-300 @endif">
+                    @if(auth()->user()->isAdmin()) bg-amber-100 text-amber-900 border border-amber-300
+                    @elseif(auth()->user()->isOperator()) bg-[#E9E1D7] text-[#4A342A] border border-[#D7C9B8]
+                    @else bg-emerald-100 text-emerald-900 border border-emerald-300 @endif">
                     {{ auth()->user()->role }} Workspace
                 </span>
             </div>
         </header>
 
         <!-- FLASH NOTIFICATIONS -->
-        <div class="px-8 pt-4">
+        <div class="px-5 sm:px-8 pt-4">
             @if(session('success'))
                 <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2.5 shadow-xs">
                     <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -231,14 +228,14 @@
         </div>
 
         <!-- MAIN BODY CONTENT -->
-        <main class="flex-1 p-8">
+        <main class="flex-1 p-5 sm:p-6 lg:p-8">
             @yield('content')
         </main>
 
         <!-- FOOTER -->
-        <footer class="py-3 px-8 border-t border-slate-200 text-xs text-slate-500 flex items-center justify-between bg-white">
+        <footer class="py-3 px-5 sm:px-8 border-t border-khaki text-xs text-cocoa flex flex-wrap items-center justify-between gap-2 bg-linen-light">
             <p>CargoTrace &bull; Enterprise Global Visibility System</p>
-            <p class="font-mono text-[11px] text-slate-400">Node Status: Active &bull; SSL Secured</p>
+            <p class="font-mono text-[11px] text-camel-dark">Node Status: Active &bull; SSL Secured</p>
         </footer>
     </div>
 
