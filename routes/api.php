@@ -22,8 +22,20 @@ Route::middleware('api.token')->group(function () {
     Route::get('/shipments/{shipment}/tracking', [ShipmentController::class, 'tracking']);
     Route::post('/shipments/{shipment}/transition', [ShipmentController::class, 'transition']);
 
-    Route::apiResource('carriers', CarrierController::class);
-    Route::apiResource('locations', LocationController::class);
+    Route::apiResource('carriers', CarrierController::class)->names([
+        'index' => 'api.carriers.index',
+        'store' => 'api.carriers.store',
+        'show' => 'api.carriers.show',
+        'update' => 'api.carriers.update',
+        'destroy' => 'api.carriers.destroy',
+    ]);
+    Route::apiResource('locations', LocationController::class)->names([
+        'index' => 'api.locations.index',
+        'store' => 'api.locations.store',
+        'show' => 'api.locations.show',
+        'update' => 'api.locations.update',
+        'destroy' => 'api.locations.destroy',
+    ]);
     Route::get('/exceptions', [ExceptionController::class, 'index']);
     Route::post('/exceptions', [ExceptionController::class, 'store']);
     Route::get('/exceptions/{exception}', [ExceptionController::class, 'show']);
