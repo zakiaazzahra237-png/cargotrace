@@ -2,6 +2,28 @@
 
 CargoTrace is a Laravel shipment visibility and operations control tower for international cargo. It demonstrates shipment lifecycle management, tracking history, delay and exception monitoring, role-based access, operational dashboards, a Leaflet map, and a JSON REST API.
 
+## Assignment overview
+
+CargoTrace is an **individual final project (UAS) for Web Programming 2**. The assignment is to design and build a web-based information system for cargo transportation and shipment monitoring. The project presents a centralized control tower where users can manage shipments, follow their progress, review delays and exceptions, and view operational data in one place.
+
+The system demonstrates these assignment objectives:
+
+- Model cargo operations with related customers, carriers, locations, shipments, tracking events, and exceptions.
+- Support the shipment lifecycle and keep a history of status changes.
+- Give administrators, logistics operators, and customers access to the functions and shipment data relevant to their roles.
+- Present operational status through a dashboard, reports, and an interactive route map.
+- Provide a JSON REST API for common authentication and cargo-management workflows.
+
+| Assignment area | CargoTrace implementation |
+| --- | --- |
+| Shipment operations | Create and manage shipments, routes, carriers, and locations. |
+| Shipment visibility | Review tracking history, estimated arrival, and simulated vessel positions on a map. |
+| Operational control | Monitor delay thresholds, report exceptions, and record their resolution. |
+| User roles | Admin manages system data, Operator handles logistics work, and Customer sees their own shipments. |
+| Application integration | Use authenticated REST API endpoints and the included Postman collection. |
+
+Tracking positions and telemetry are simulated project data; the application is an academic demonstration and does not connect to physical GPS devices or live carrier systems.
+
 ## Requirements
 
 - PHP 8.3+, Composer, Node.js and npm
