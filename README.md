@@ -49,7 +49,7 @@ Open `http://127.0.0.1:8000`. Demo accounts created by the seeder:
 | Operator | `operator@cargotrace.com` | `password123` |
 | Customer | `budi@globalindotech.com` | `password123` |
 
-These credentials are for local demonstrations only. Change them before exposing a seeded environment to the internet. Do not run the demo seeder on a public production environment.
+The public academic demo also uses these seeded accounts. The login page provides role buttons that fill the selected email and password; you still submit the form with **Masuk ke Sistem**. These shared credentials and all seeded shipment records are for demonstration only. Do not enter personal or real business data, reuse these passwords, or use this setup for real cargo operations.
 
 ## Roles
 
@@ -101,8 +101,28 @@ php artisan test --compact
 
 Feature tests cover authentication, tenant isolation, lifecycle transitions, role restrictions, exception handling, dashboard access and API behavior.
 
-## Deployment notes
+## Online demo
 
-Deployment means publishing the application to a hosting platform so it receives a public HTTPS URL. A hosted Laravel app needs a persistent production database, a secret `APP_KEY`, `APP_ENV=production`, `APP_DEBUG=false`, and a configured `APP_URL`. Build assets with `npm run build`, run migrations with `php artisan migrate --force`, and provision the first administrator through a secure one-time process. Never use the demo passwords on a public deployment.
+The application is deployed on Railway and opens at the sign-in page:
 
-The Laravel Cloud target still needs a connected Git provider, an authorized Cloud account, region/instance selection, and production database provisioning. See [the deployment checklist](docs/uas-checklist.md#deployment-checklist) before release.
+- **Live URL:** <https://cargotrace-production-72c5216d.up.railway.app/login>
+- **Admin:** `admin@cargotrace.com`
+- **Operator:** `operator@cargotrace.com`
+- **Customer:** `budi@globalindotech.com`
+- **Demo password:** `password123` for each account
+
+Choose a role on the sign-in page to fill the form, then select **Masuk ke Sistem**. After signing in, the application opens the dashboard and the menus allowed for that role. The demo uses synthetic academic data and shared public credentials; it is not a secure production account system.
+
+## Deployment (Railway)
+
+The Railway service is connected to this GitHub repository's `main` branch. Pushing a commit to `main` triggers a Railway deployment. The deployed app uses HTTPS and the configured production environment variables; do not commit `.env`, `APP_KEY`, database passwords, or other secrets.
+
+For a fresh deployment, configure `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `APP_URL`, and database connection variables in Railway. Build the frontend assets with `npm run build` and apply schema changes with `php artisan migrate --force` as part of the deployment process. Seed demo data only when initializing or intentionally resetting an academic demo environment:
+
+```bash
+php artisan db:seed --force
+```
+
+The public demo currently contains the shared accounts above, so use only synthetic data. Confirm that the production database is persistent and that records survive a redeploy before relying on it for ongoing use. For a real production service, provision a persistent database, replace the public demo accounts with securely created accounts, and remove the public demo credentials.
+
+See the [UAS delivery checklist](docs/uas-checklist.md) for the feature, testing, and deployment status.

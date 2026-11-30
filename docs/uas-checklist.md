@@ -21,18 +21,18 @@
 
 ## Deployment checklist
 
-- [ ] Verify GitHub repository visibility is public and push the reviewed project changes.
-- [ ] Connect a Laravel Cloud account and select the target region and compute size.
-- [ ] Provision persistent MySQL in the same region.
-- [ ] Configure `APP_KEY`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, and database settings as encrypted environment variables.
-- [ ] Set build command to `composer install --no-dev && npm run build`; deploy command to `php artisan migrate --force`.
-- [ ] Provision the initial administrator securely; do not run the public demo seeder.
-- [ ] Deploy, monitor release health, then verify the HTTPS URL, sign-in, map tiles, API authentication and database persistence.
-- [ ] Add the final public URL and deployment evidence here after successful deployment.
+- [x] Connect the GitHub `main` branch to the Railway service and deploy the application.
+- [x] Publish the application at <https://cargotrace-production-72c5216d.up.railway.app/login> and verify that the HTTPS sign-in page loads.
+- [x] Seed synthetic academic demo accounts and shipment data for the role-based demonstration.
+- [ ] Verify GitHub repository visibility is public for the lecturer.
+- [ ] Verify the Railway production database is persistent and records survive a redeploy.
+- [ ] Smoke-test each role's dashboard and permissions, map tiles, and API authentication against the deployed URL; save evidence for submission.
+- [ ] Before using real operational data, replace public demo accounts, remove shared credentials, and configure a persistent production database.
 
 ## Known operational limits
 
 - Map vessel paths/telemetry are seeded simulation data; they are not physical GPS feeds.
 - Nominatim is a community service with usage limits; use its attribution and keep lookup volume low.
 - The application does not process payments, use machine learning, or use microservices; those are outside the assigned scope.
-- Live hosting is not complete until Cloud account authorization, infrastructure choices, a successful deployment and smoke checks are available.
+- The Railway demo is online, but database persistence and complete production smoke checks still need verification.
+- Demo accounts and seeded shipment records are public synthetic academic data, not production credentials or operational records.
