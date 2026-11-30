@@ -9,27 +9,29 @@
         <p class="text-sm text-[#7D5A44] mt-1">Akses dasbor dan pantau perjalanan kargo Anda.</p>
     </div>
 
-    <!-- Quick Demo Credential Pills (Sangat Membantu saat Ujian/Demo UAS) -->
-    <div class="mb-6 p-3.5 bg-[#F5F1EA] rounded-xl border border-[#D7C9B8]">
-        <span class="block text-xs font-semibold text-[#7D5A44] uppercase tracking-wider mb-2">⚡ Masuk cepat untuk demo</span>
-        <div class="grid grid-cols-3 gap-2 text-xs">
-            <button type="button" onclick="fillCredentials('admin@cargotrace.com', 'password123')"
-                class="py-1.5 px-2 bg-white rounded-lg border border-[#D7C9B8] hover:border-[#B2967D] hover:bg-[#FAF8F5] text-left transition-all">
-                <span class="font-bold block text-[#4A342A]">Admin</span>
-                <span class="text-[10px] text-[#7D5A44]">Kendali penuh</span>
-            </button>
-            <button type="button" onclick="fillCredentials('operator@cargotrace.com', 'password123')"
-                class="py-1.5 px-2 bg-white rounded-lg border border-[#D7C9B8] hover:border-[#B2967D] hover:bg-[#FAF8F5] text-left transition-all">
-                <span class="font-bold block text-[#4A342A]">Operator</span>
-                <span class="text-[10px] text-[#7D5A44]">Operasional</span>
-            </button>
-            <button type="button" onclick="fillCredentials('budi@globalindotech.com', 'password123')"
-                class="py-1.5 px-2 bg-white rounded-lg border border-[#D7C9B8] hover:border-[#B2967D] hover:bg-[#FAF8F5] text-left transition-all">
-                <span class="font-bold block text-[#4A342A]">Pelanggan</span>
-                <span class="text-[10px] text-[#7D5A44]">Pemilik Kargo</span>
-            </button>
+    @unless (app()->isProduction())
+        <!-- Quick demo credentials are available only in local environments. -->
+        <div class="mb-6 p-3.5 bg-[#F5F1EA] rounded-xl border border-[#D7C9B8]">
+            <span class="block text-xs font-semibold text-[#7D5A44] uppercase tracking-wider mb-2">⚡ Masuk cepat untuk demo</span>
+            <div class="grid grid-cols-3 gap-2 text-xs">
+                <button type="button" onclick="fillCredentials('admin@cargotrace.com', 'password123')"
+                    class="py-1.5 px-2 bg-white rounded-lg border border-[#D7C9B8] hover:border-[#B2967D] hover:bg-[#FAF8F5] text-left transition-all">
+                    <span class="font-bold block text-[#4A342A]">Admin</span>
+                    <span class="text-[10px] text-[#7D5A44]">Kendali penuh</span>
+                </button>
+                <button type="button" onclick="fillCredentials('operator@cargotrace.com', 'password123')"
+                    class="py-1.5 px-2 bg-white rounded-lg border border-[#D7C9B8] hover:border-[#B2967D] hover:bg-[#FAF8F5] text-left transition-all">
+                    <span class="font-bold block text-[#4A342A]">Operator</span>
+                    <span class="text-[10px] text-[#7D5A44]">Operasional</span>
+                </button>
+                <button type="button" onclick="fillCredentials('budi@globalindotech.com', 'password123')"
+                    class="py-1.5 px-2 bg-white rounded-lg border border-[#D7C9B8] hover:border-[#B2967D] hover:bg-[#FAF8F5] text-left transition-all">
+                    <span class="font-bold block text-[#4A342A]">Pelanggan</span>
+                    <span class="text-[10px] text-[#7D5A44]">Pemilik Kargo</span>
+                </button>
+            </div>
         </div>
-    </div>
+    @endunless
 
     <form method="POST" action="{{ route('login.post') }}" class="space-y-4">
         @csrf
@@ -77,10 +79,12 @@
     </div>
 </div>
 
-<script>
-    function fillCredentials(email, password) {
-        document.getElementById('email').value = email;
-        document.getElementById('password').value = password;
-    }
-</script>
+@unless (app()->isProduction())
+    <script>
+        function fillCredentials(email, password) {
+            document.getElementById('email').value = email;
+            document.getElementById('password').value = password;
+        }
+    </script>
+@endunless
 @endsection
