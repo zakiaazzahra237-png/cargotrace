@@ -9,8 +9,15 @@
         <p class="text-sm text-[#7D5A44] mt-1">Akses dasbor dan pantau perjalanan kargo Anda.</p>
     </div>
 
-    @unless (app()->isProduction())
-        <!-- Quick demo credentials are available only in local environments. -->
+    @if (app()->isProduction())
+        <form method="POST" action="{{ route('login.demo') }}" class="mb-6">
+            @csrf
+            <button type="submit" class="w-full rounded-xl border border-[#D7C9B8] bg-[#F5F1EA] px-4 py-3 text-left transition-all hover:border-[#B2967D] hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#B2967D]/30">
+                <span class="block text-sm font-bold text-[#4A342A]">Masuk Demo Sekali Klik</span>
+                <span class="mt-0.5 block text-xs text-[#7D5A44]">Jelajahi CargoTrace sebagai pelanggan demo</span>
+            </button>
+        </form>
+    @else
         <div class="mb-6 p-3.5 bg-[#F5F1EA] rounded-xl border border-[#D7C9B8]">
             <span class="block text-xs font-semibold text-[#7D5A44] uppercase tracking-wider mb-2">⚡ Masuk cepat untuk demo</span>
             <div class="grid grid-cols-3 gap-2 text-xs">
@@ -31,7 +38,7 @@
                 </button>
             </div>
         </div>
-    @endunless
+    @endif
 
     <form method="POST" action="{{ route('login.post') }}" class="space-y-4">
         @csrf

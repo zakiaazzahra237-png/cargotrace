@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
@@ -54,12 +55,48 @@ class AuthController extends Controller
             ]);
 
             return redirect()->intended(route('dashboard'))
-                ->with('success', 'Welcome back, ' . Auth::user()->name . '!');
+                ->with('success', 'Welcome back, '.Auth::user()->name.'!');
         }
 
         return back()->withErrors([
             'email' => 'The provided credentials do not match our records.',
         ])->onlyInput('email');
+    }
+
+    /**
+     * Sign in to the isolated customer demo account without exposing a password.
+     */
+    public function loginAsDemoCustomer(Request $request): RedirectResponse
+    {
+        $demoCustomer = User::firstOrCreate(
+            ['email' => 'public-demo@cargotrace.invalid'],
+            [
+                'name' => 'CargoTrace Demo Customer',
+                'password' => Hash::make(Str::random(64)),
+                'role' => 'customer',
+                'company_name' => 'CargoTrace Demo',
+            ],
+        );
+
+        abort_unless($demoCustomer->isCustomer(), 404);
+
+        Auth::login($demoCustomer);
+        $request->session()->regenerate();
+
+        AuditLog::create([
+            'user_id' => $demoCustomer->id,
+            'action' => 'DEMO_LOGIN',
+            'auditable_type' => User::class,
+            'auditable_id' => $demoCustomer->id,
+            'old_values' => null,
+            'new_values' => ['role' => 'customer'],
+            'ip_address' => $request->ip(),
+            'user_agent' => $request->userAgent(),
+            'created_at' => now(),
+        ]);
+
+        return redirect()->route('dashboard')
+            ->with('success', 'Anda masuk ke mode demo pelanggan CargoTrace.');
     }
 
     /**
