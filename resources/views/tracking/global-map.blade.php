@@ -4,7 +4,7 @@
 @section('page_title', 'Global Fleet Visibility Map')
 
 @section('content')
-<div class="space-y-4">
+<div class="maritime-dashboard space-y-4">
     <!-- Header Title & Realtime Connection Status -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -112,7 +112,7 @@
                 </svg>
             </div>
             <input type="text" id="mapSearchInput"
-                placeholder="Cari pemindahan (cth: CT-2026-0010, armada/kapal/pesawat/truk, rute asal & tujuan, atau lokasi)..."
+                placeholder="Cari pengiriman laut (cth: CT-2026-0010, kapal, pelabuhan, atau rute)..."
                 class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
             <p class="mt-1 pl-1 text-[10px] text-slate-400">Tekan Enter untuk mencari lokasi via OpenStreetMap Nominatim.</p>
         </div>
@@ -124,7 +124,7 @@
                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mr-1">Filter Fleet</span>
 
                 <button type="button" onclick="setFleetFilter('ALL')" id="filter-btn-ALL"
-                    class="filter-fleet-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F172A] text-white shadow-xs transition-all">
+                    class="filter-fleet-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#4A342A] text-white shadow-xs transition-all">
                     All ({{ $totalCount }})
                 </button>
 
@@ -151,21 +151,9 @@
 
             <!-- Right: Transport Mode Filter -->
             <div class="flex items-center gap-1">
-                <button type="button" onclick="setModeFilter('ALL')" id="mode-btn-ALL"
-                    class="filter-mode-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900 text-white transition-all">
-                    Semua Moda
-                </button>
-                <button type="button" onclick="setModeFilter('OCEAN')" id="mode-btn-OCEAN"
-                    class="filter-mode-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 transition-all">
+                <button type="button" id="mode-btn-OCEAN" aria-pressed="true"
+                    class="filter-mode-btn px-2.5 py-1 rounded-md text-xs font-medium bg-cyan-700 text-white transition-all">
                     Laut
-                </button>
-                <button type="button" onclick="setModeFilter('AIR')" id="mode-btn-AIR"
-                    class="filter-mode-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 transition-all">
-                    Udara
-                </button>
-                <button type="button" onclick="setModeFilter('LAND')" id="mode-btn-LAND"
-                    class="filter-mode-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 transition-all">
-                    Darat
                 </button>
             </div>
         </div>
@@ -331,6 +319,82 @@
 
 @push('styles')
 <style>
+.maritime-dashboard .bg-white {
+    background-color: #FAF8F5;
+}
+
+.maritime-dashboard .bg-slate-50 {
+    background-color: #F5F1EA;
+}
+
+.maritime-dashboard .bg-slate-100 {
+    background-color: #E9E1D7;
+}
+
+.maritime-dashboard .border-slate-100 {
+    border-color: #E9E1D7;
+}
+
+.maritime-dashboard .border-slate-200 {
+    border-color: #D7C9B8;
+}
+
+.maritime-dashboard .text-slate-900 {
+    color: #33231B;
+}
+
+.maritime-dashboard .text-slate-600,
+.maritime-dashboard .text-slate-500 {
+    color: #7D5A44;
+}
+
+.maritime-dashboard .text-slate-400 {
+    color: #9B7F66;
+}
+
+.maritime-dashboard .text-blue-600 {
+    color: #7D5A44;
+}
+
+.maritime-dashboard .bg-blue-600 {
+    background-color: #7D5A44;
+}
+
+.maritime-dashboard .hover\:bg-blue-700:hover {
+    background-color: #664834;
+}
+
+.maritime-dashboard .bg-slate-900 {
+    background-color: #33231B;
+}
+
+.maritime-dashboard .bg-slate-900\/90 {
+    background-color: rgb(27 17 11 / 90%);
+}
+
+.maritime-dashboard .bg-slate-800\/60,
+.maritime-dashboard .bg-slate-800\/40 {
+    background-color: rgb(74 52 42 / 60%);
+}
+
+.maritime-dashboard .bg-slate-900\/95 {
+    background-color: rgb(27 17 11 / 95%);
+}
+
+.maritime-dashboard .border-slate-700\/80,
+.maritime-dashboard .border-slate-700\/60,
+.maritime-dashboard .border-slate-700\/50 {
+    border-color: rgb(95 68 55 / 80%);
+}
+
+.maritime-dashboard .border-slate-800 {
+    border-color: #5F4437;
+}
+
+.maritime-dashboard .hover\:bg-slate-100:hover {
+    background-color: #ECE5D8;
+}
+
 /* Scanning radar wave line animation */
 @keyframes radarSweep {
     0% {
@@ -382,7 +446,7 @@
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const rawShipments = @json($allShipments);
+    const rawShipments = @json($allShipments).filter(shipment => shipment.carrier && shipment.carrier.mode === 'OCEAN');
 
     // Realistic Waypoints Paths for Marine Channels in SE Asia & Routes
     const corridorWaypoints = {
@@ -468,7 +532,6 @@ document.addEventListener('DOMContentLoaded', function () {
     let simIsRunning = true;
     let simSpeedMultiplier = 1;
     let activeFleetFilter = 'ALL';
-    let activeModeFilter = 'ALL';
     let currentSearchTerm = '';
     let selectedShipmentId = null;
 
@@ -561,13 +624,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         const angle = vessel.heading;
-        const isAir = vessel.shipment.carrier && vessel.shipment.carrier.mode === 'AIR';
-
-        const svgShape = isAir ? `
-            <svg style="width: 14px; height: 14px; transform: rotate(${angle}deg);" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-            </svg>
-        ` : `
+        const svgShape = `
             <svg style="width: 14px; height: 14px; transform: rotate(${angle}deg);" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/>
             </svg>
@@ -662,14 +719,6 @@ document.addEventListener('DOMContentLoaded', function () {
             if (activeFleetFilter === 'EXCEPTIONS' && !v.hasExceptions) show = false;
             if (activeFleetFilter === 'DELIVERED' && !v.isDelivered) show = false;
 
-            // Mode Filter
-            const mode = s.carrier ? s.carrier.mode : 'OCEAN';
-            if (activeModeFilter !== 'ALL') {
-                if (activeModeFilter === 'OCEAN' && mode !== 'OCEAN') show = false;
-                if (activeModeFilter === 'AIR' && mode !== 'AIR') show = false;
-                if (activeModeFilter === 'LAND' && !['LAND', 'MULTIMODAL'].includes(mode)) show = false;
-            }
-
             // Search Filter
             if (currentSearchTerm) {
                 const term = currentSearchTerm.toLowerCase();
@@ -695,6 +744,26 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('transmittingCount').textContent = countVisible;
     }
 
+    function updateOceanSummary() {
+        const inTransitCount = rawShipments.filter(shipment => ['IN_TRANSIT', 'PICKED_UP'].includes(shipment.status)).length;
+        const delayedCount = rawShipments.filter(shipment => shipment.is_delayed).length;
+        const exceptionsCount = rawShipments.filter(shipment => shipment.exceptions && shipment.exceptions.some(exception => exception.status !== 'RESOLVED')).length;
+        const deliveredCount = rawShipments.filter(shipment => shipment.status === 'DELIVERED').length;
+
+        document.getElementById('stat-total').textContent = rawShipments.length;
+        document.getElementById('stat-intransit').textContent = inTransitCount;
+        document.getElementById('stat-delayed').textContent = delayedCount;
+        document.getElementById('stat-exceptions').textContent = exceptionsCount;
+        document.getElementById('filter-btn-ALL').textContent = `All (${rawShipments.length})`;
+        document.getElementById('filter-btn-IN_TRANSIT').textContent = `In Transit (${inTransitCount})`;
+        document.getElementById('filter-btn-DELAYED').textContent = `Delayed (${delayedCount})`;
+        document.getElementById('filter-btn-EXCEPTIONS').textContent = `With Exceptions (${exceptionsCount})`;
+        document.getElementById('filter-btn-DELIVERED').textContent = `Delivered (${deliveredCount})`;
+    }
+
+    updateOceanSummary();
+    applyFilters();
+
     // Fleet Filter Button Click
     window.setFleetFilter = function(filter) {
         activeFleetFilter = filter;
@@ -702,17 +771,7 @@ document.addEventListener('DOMContentLoaded', function () {
             b.className = 'filter-fleet-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all';
         });
         const act = document.getElementById('filter-btn-' + filter);
-        if (act) act.className = 'filter-fleet-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F172A] text-white shadow-xs transition-all';
-        applyFilters();
-    };
-
-    window.setModeFilter = function(mode) {
-        activeModeFilter = mode;
-        document.querySelectorAll('.filter-mode-btn').forEach(b => {
-            b.className = 'filter-mode-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:bg-slate-100 transition-all';
-        });
-        const act = document.getElementById('mode-btn-' + mode);
-        if (act) act.className = 'filter-mode-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-900 text-white transition-all';
+        if (act) act.className = 'filter-fleet-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#4A342A] text-white shadow-xs transition-all';
         applyFilters();
     };
 
