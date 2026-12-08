@@ -9,7 +9,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-blue-600/10 text-blue-600 border border-blue-500/20 flex items-center justify-center shadow-xs">
+                <div class="w-10 h-10 rounded-xl bg-[#B2967D]/10 text-blue-600 border border-[#B2967D]/20 flex items-center justify-center shadow-xs">
                     <svg class="w-5 h-5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
@@ -113,7 +113,7 @@
             </div>
             <input type="text" id="mapSearchInput"
                 placeholder="Cari pengiriman laut (cth: CT-2026-0010, kapal, pelabuhan, atau rute)..."
-                class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#B2967D] focus:bg-white transition-all">
             <p class="mt-1 pl-1 text-[10px] text-slate-400">Tekan Enter untuk mencari lokasi via OpenStreetMap Nominatim.</p>
         </div>
 
@@ -152,7 +152,7 @@
             <!-- Right: Transport Mode Filter -->
             <div class="flex items-center gap-1">
                 <button type="button" id="mode-btn-OCEAN" aria-pressed="true"
-                    class="filter-mode-btn px-2.5 py-1 rounded-md text-xs font-medium bg-cyan-700 text-white transition-all">
+                    class="filter-mode-btn px-2.5 py-1 rounded-md text-xs font-medium bg-[#B2967D] text-white transition-all">
                     Laut
                 </button>
             </div>
@@ -172,7 +172,7 @@
         <!-- Floating Top-Left Map Controls: Layer Switcher -->
         <div class="absolute top-4 left-4 z-20 flex items-center gap-2 bg-slate-900/90 backdrop-blur-md p-1.5 rounded-xl border border-slate-700/80 shadow-lg text-xs">
             <button type="button" onclick="switchBaseMap('satellite')" id="basemap-btn-sat"
-                class="px-2.5 py-1 rounded-lg font-bold text-[11px] bg-blue-600 text-white shadow-xs transition-all">
+                class="px-2.5 py-1 rounded-lg font-bold text-[11px] bg-[#B2967D] text-white shadow-xs transition-all">
                 🛰️ Satellite Hybrid
             </button>
             <button type="button" onclick="switchBaseMap('dark')" id="basemap-btn-dark"
@@ -372,9 +372,12 @@
     background-color: rgb(27 17 11 / 90%);
 }
 
-.maritime-dashboard .bg-slate-800\/60,
-.maritime-dashboard .bg-slate-800\/40 {
+.maritime-dashboard .bg-slate-800\/60 {
     background-color: rgb(74 52 42 / 60%);
+}
+
+.maritime-dashboard .bg-slate-800\/40 {
+    background-color: rgb(74 52 42 / 40%);
 }
 
 .maritime-dashboard .bg-slate-900\/95 {
@@ -517,7 +520,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (btn) btn.className = 'px-2.5 py-1 rounded-lg font-medium text-[11px] text-slate-300 hover:text-white transition-all';
         });
         const activeBtn = document.getElementById('basemap-btn-' + (name === 'satellite' ? 'sat' : name));
-        if (activeBtn) activeBtn.className = 'px-2.5 py-1 rounded-lg font-bold text-[11px] bg-blue-600 text-white shadow-xs transition-all';
+        if (activeBtn) activeBtn.className = 'px-2.5 py-1 rounded-lg font-bold text-[11px] bg-[#B2967D] text-white shadow-xs transition-all';
     };
 
     // Recenter Map
