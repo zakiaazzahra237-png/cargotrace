@@ -247,7 +247,7 @@
                                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase
                                         @if($s->status === 'DELIVERED') bg-emerald-100 text-emerald-800
                                         @elseif($s->status === 'IN_TRANSIT') bg-khaki-light text-cocoa-dark
-                                        @elseif($s->status === 'PICKED_UP') bg-indigo-100 text-indigo-800
+                                        @elseif($s->status === 'PICKED_UP') bg-khaki-light text-cocoa-dark
                                         @else bg-linen-dark text-espresso @endif">
                                         {{ [
                                             'CREATED' => 'DIBUAT',
